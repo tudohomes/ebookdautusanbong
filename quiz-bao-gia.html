@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Giá Theo Nhu Cầu | dautusanbong.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#1a7a3c',brandLight:'#22a050',brandBg:'#f0faf4'},fontFamily:{sans:['Be Vietnam Pro','sans-serif']}}}}</script>
+  <style>
+    body{font-family:'Be Vietnam Pro',sans-serif;}
+    .btn-primary{background:linear-gradient(135deg,#22a050,#1a7a3c);transition:all .2s;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,160,80,.35);}
+    .btn-primary:disabled{opacity:.5;transform:none;box-shadow:none;cursor:not-allowed;}
+    .step-panel{display:none;}
+    .step-panel.active{display:block;}
+    @keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+    .step-panel.active{animation:slideIn .35s ease forwards;}
+    .choice-card{border:2px solid #e5e7eb;border-radius:12px;cursor:pointer;transition:all .2s;}
+    .choice-card:hover{border-color:#22a050;background:#f0faf4;}
+    .choice-card.selected{border-color:#1a7a3c;background:#f0faf4;box-shadow:0 0 0 3px rgba(34,160,80,.15);}
+    .field-input{border:2px solid #e5e7eb;border-radius:10px;padding:14px 16px;width:100%;font-size:1rem;transition:border-color .2s;outline:none;}
+    .field-input:focus{border-color:#22a050;}
+    .qty-btn{width:36px;height:36px;border-radius:8px;border:2px solid #e5e7eb;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+    .qty-btn:hover{border-color:#22a050;color:#1a7a3c;}
+    .qty-val{width:48px;text-align:center;font-size:1.1rem;font-weight:700;}
+    .payback-card{border:2px solid #e5e7eb;border-radius:12px;cursor:pointer;padding:16px;transition:all .2s;}
+    .payback-card:hover{border-color:#22a050;}
+    .payback-card.selected{border-color:#1a7a3c;background:#f0faf4;box-shadow:0 0 0 3px rgba(34,160,80,.15);}
+    .progress-bar-fill{transition:width .4s ease;}
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Top bar -->
+  <div class="bg-brand text-white text-center text-sm py-2 px-4">
+    ⚽ <strong>dautusanbong.com</strong> — Nhận báo giá miễn phí, không ràng buộc
+  </div>
+
+  <div class="max-w-lg mx-auto px-4 py-10">
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <p class="text-sm text-brand font-semibold uppercase tracking-wider mb-1">Báo giá theo nhu cầu riêng</p>
+      <h1 class="text-2xl font-extrabold text-gray-900">Trả lời 5 câu hỏi ngắn</h1>
+      <p class="text-gray-500 text-sm mt-1">Chúng tôi sẽ gửi dự toán chi tiết trong 24h</p>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="mb-8">
+      <div class="flex justify-between text-xs text-gray-400 mb-2">
+        <span id="step-label">Bước 1 / 5</span>
+        <span id="step-pct">20%</span>
+      </div>
+      <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+        <div id="progress-fill" class="h-full bg-brand rounded-full progress-bar-fill" style="width:20%"></div>
+      </div>
+    </div>
+
+    <!-- Quiz card -->
+    <div class="bg-white rounded-2xl shadow-md p-7">
+
+      <!-- ===== STEP 1: Địa chỉ (2 cấp) ===== -->
+      <div id="step-1" class="step-panel active">
+        <div class="text-2xl mb-3">📍</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-1">Dự án của anh/chị ở đâu?</h2>
+        <p class="text-sm text-gray-500 mb-5">Để chúng tôi tính đúng hệ số giá vật tư và vận chuyển theo khu vực</p>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Phường / Xã</label>
+            <input type="text" id="q-ward" class="field-input" placeholder="Ví dụ: Phường Bình Hòa" oninput="validateStep1()">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Thành phố / Tỉnh <span class="text-red-400">*</span></label>
+            <select id="q-province" class="field-input" onchange="validateStep1()">
+              <option value="">-- Chọn tỉnh/thành phố --</option>
+              <optgroup label="Miền Bắc">
+                <option>Hà Nội</option>
+                <option>Hải Phòng</option>
+                <option>Quảng Ninh</option>
+                <option>Bắc Ninh</option>
+                <option>Vĩnh Phúc</option>
+                <option>Thái Nguyên</option>
+                <option>Lào Cai</option>
+                <option>Sơn La</option>
+                <option>Điện Biên</option>
+                <option>Hưng Yên</option>
+                <option>Nam Định</option>
+              </optgroup>
+              <optgroup label="Miền Trung">
+                <option>Thanh Hóa</option>
+                <option>Nghệ An</option>
+                <option>Quảng Bình</option>
+                <option>Huế</option>
+                <option>Đà Nẵng</option>
+                <option>Quảng Ngãi</option>
+                <option>Khánh Hòa</option>
+                <option>Bình Thuận</option>
+              </optgroup>
+              <optgroup label="Tây Nguyên">
+                <option>Gia Lai</option>
+                <option>Đắk Lắk</option>
+                <option>Lâm Đồng</option>
+              </optgroup>
+              <optgroup label="Miền Nam">
+                <option>TP. Hồ Chí Minh</option>
+                <option>Bình Dương</option>
+                <option>Đồng Nai</option>
+                <option>Long An</option>
+                <option>Bến Tre</option>
+                <option>Vĩnh Long</option>
+                <option>Đồng Tháp</option>
+                <option>An Giang</option>
+                <option>Kiên Giang</option>
+                <option>Cần Thơ</option>
+                <option>Sóc Trăng</option>
+                <option>Bạc Liêu</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <p class="text-xs text-gray-400 mt-3">💡 Chưa có địa điểm cụ thể? Nhập tỉnh/thành phố dự kiến để chúng tôi ước tính vận chuyển.</p>
+      </div>
+
+      <!-- ===== STEP 2: Diện tích ===== -->
+      <div id="step-2" class="step-panel">
+        <div class="text-2xl mb-3">📐</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-1">Diện tích quỹ đất dự kiến?</h2>
+        <p class="text-sm text-gray-500 mb-5">Ước chừng cũng được — chúng tôi sẽ gợi ý layout tối ưu</p>
+
+        <div class="relative mb-4">
+          <input type="number" id="q-area" class="field-input pr-12" placeholder="Ví dụ: 1500" min="0" oninput="validateStep2(); calcFieldTypes();">
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium">m²</span>
+        </div>
+
+        <!-- Area guide -->
+        <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm">
+          <p class="font-semibold text-gray-700 mb-2">Gợi ý diện tích tối thiểu:</p>
+          <div class="flex items-center justify-between" id="area-guide-5">
+            <span class="text-gray-600">⚽ 1 sân 5v5</span>
+            <span class="font-semibold text-gray-800">~800 m²</span>
+          </div>
+          <div class="flex items-center justify-between" id="area-guide-7">
+            <span class="text-gray-600">⚽ 1 sân 7v7</span>
+            <span class="font-semibold text-gray-800">~1.500 m²</span>
+          </div>
+          <div class="flex items-center justify-between" id="area-guide-11">
+            <span class="text-gray-600">⚽ 1 sân 11v11</span>
+            <span class="font-semibold text-gray-800">~7.000 m²</span>
+          </div>
+        </div>
+
+        <!-- Dynamic suggestion -->
+        <div id="area-suggestion" class="mt-4 p-3 rounded-xl text-sm hidden"></div>
+      </div>
+
+      <!-- ===== STEP 3: Loại sân ===== -->
+      <div id="step-3" class="step-panel">
+        <div class="text-2xl mb-3">🏟️</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-1">Anh/chị muốn đầu tư loại sân nào?</h2>
+        <p class="text-sm text-gray-500 mb-5">Dựa trên diện tích <strong id="area-display">—</strong>, anh/chị có thể làm:</p>
+
+        <!-- Field type selector -->
+        <div id="field-options" class="space-y-3 mb-4"></div>
+
+        <!-- Area too small warning -->
+        <div id="area-warning" class="hidden bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
+          <p class="font-semibold mb-1">⚠️ Diện tích dưới 600m²</p>
+          <p>Với diện tích này, khó làm sân bóng đá tiêu chuẩn. Chúng tôi có thể tư vấn sân mini trong nhà hoặc khu vui chơi thể thao đa năng.</p>
+        </div>
+
+        <p class="text-xs text-gray-400 mt-3">💡 Có thể chọn nhiều loại sân nếu quỹ đất đủ lớn</p>
+      </div>
+
+      <!-- ===== STEP 4: Thời gian hoàn vốn ===== -->
+      <div id="step-4" class="step-panel">
+        <div class="text-2xl mb-3">📈</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-1">Kỳ vọng hoàn vốn trong bao lâu?</h2>
+        <p class="text-sm text-gray-500 mb-5">Giúp chúng tôi chọn đúng cấp độ vật tư phù hợp với mục tiêu của anh/chị</p>
+
+        <div class="space-y-3">
+          <div class="payback-card" onclick="selectPayback(this, 'fast')" data-value="fast">
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex-shrink-0 mt-0.5 payback-radio"></div>
+              <div>
+                <p class="font-bold text-gray-900">Dưới 12 tháng 🚀</p>
+                <p class="text-sm text-gray-500 mt-0.5">Tối ưu chi phí đầu tư, vật tư tiêu chuẩn. Phù hợp nếu anh/chị có nhiều kinh nghiệm vận hành sân bóng.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="payback-card" onclick="selectPayback(this, 'normal')" data-value="normal">
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex-shrink-0 mt-0.5 payback-radio"></div>
+              <div>
+                <p class="font-bold text-gray-900">12 – 18 tháng ⭐ Phổ biến nhất</p>
+                <p class="text-sm text-gray-500 mt-0.5">Cân bằng giữa chi phí và chất lượng. Vật tư cao cấp, bền 7–10 năm. Phù hợp với đa số chủ đầu tư lần đầu.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="payback-card" onclick="selectPayback(this, 'slow')" data-value="slow">
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex-shrink-0 mt-0.5 payback-radio"></div>
+              <div>
+                <p class="font-bold text-gray-900">Trên 18 tháng 🏆</p>
+                <p class="text-sm text-gray-500 mt-0.5">Đầu tư vật tư FIFA cao cấp, bền 10–15 năm. Phù hợp nếu anh/chị muốn xây sân chuyên nghiệp hoặc cho thuê dài hạn.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STEP 5: Thông tin liên hệ ===== -->
+      <div id="step-5" class="step-panel">
+        <div class="text-2xl mb-3">📋</div>
+        <h2 class="text-xl font-bold text-gray-900 mb-1">Thông tin để gửi báo giá</h2>
+        <p class="text-sm text-gray-500 mb-5">Chúng tôi sẽ liên hệ qua <strong>Zalo/điện thoại</strong> trong vòng 24 giờ làm việc</p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Anh/chị tên gì? <span class="text-red-400">*</span></label>
+            <input type="text" id="q-name" class="field-input" placeholder="Ví dụ: Anh Minh" oninput="validateStep5()">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Số điện thoại / Zalo <span class="text-red-400">*</span></label>
+            <input type="tel" id="q-phone" class="field-input" placeholder="Ví dụ: 0912 345 678" oninput="validateStep5()">
+            <p class="text-xs text-gray-400 mt-1">📱 Chúng tôi sẽ nhắn Zalo trước để tiện trao đổi</p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Ghi chú thêm (không bắt buộc)</label>
+            <textarea id="q-note" class="field-input" rows="3" placeholder="Ví dụ: Đất đang thuê, muốn biết nên làm sân 5v5 hay 7v7, ngân sách khoảng 500 triệu..."></textarea>
+          </div>
+        </div>
+
+        <!-- Summary before submit -->
+        <div id="summary-box" class="mt-5 bg-brandBg rounded-xl p-4 text-sm border border-brand/20 hidden">
+          <p class="font-semibold text-brand mb-2">📋 Thông tin dự án của anh/chị:</p>
+          <div id="summary-content" class="space-y-1 text-gray-700"></div>
+        </div>
+      </div>
+
+      <!-- ===== STEP SUCCESS ===== -->
+      <div id="step-success" class="step-panel text-center py-4">
+        <div class="text-5xl mb-4">🎉</div>
+        <h2 class="text-2xl font-extrabold text-gray-900 mb-2">Đăng ký thành công!</h2>
+        <p class="text-gray-600 mb-5 text-sm leading-relaxed">
+          Chúng tôi đã nhận được thông tin và sẽ liên hệ anh/chị qua <strong>Zalo</strong> trong vòng <strong>24 giờ làm việc</strong> với bảng báo giá chi tiết.
+        </p>
+        <div class="bg-brandBg rounded-xl p-4 text-sm text-left space-y-2 mb-6 border border-brand/20">
+          <p class="font-semibold text-brand">Trong thời gian chờ, anh/chị có thể:</p>
+          <a href="du-toan-xay-dung-san-bong.html" class="flex items-center gap-2 text-gray-700 hover:text-brand">
+            📊 Dùng công cụ dự toán chi phí sân bóng online →
+          </a>
+          <a href="tinh-hoa-von.html" class="flex items-center gap-2 text-gray-700 hover:text-brand">
+            📈 Tính thời gian hoà vốn dự án của anh/chị →
+          </a>
+        </div>
+        <a href="https://zalo.me/0974262599" target="_blank"
+           class="btn-primary inline-block text-white font-bold px-8 py-3 rounded-xl shadow-md">
+          💬 Nhắn Zalo ngay để trao đổi thêm
+        </a>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div id="nav-buttons" class="mt-7 flex gap-3">
+        <button id="btn-back" onclick="prevStep()"
+          class="flex-1 py-3 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold hover:border-gray-300 transition hidden">
+          ← Quay lại
+        </button>
+        <button id="btn-next" onclick="nextStep()" disabled
+          class="btn-primary flex-1 text-white font-bold py-4 rounded-xl shadow-md">
+          Tiếp theo →
+        </button>
+      </div>
+
+    </div>
+    <!-- /Quiz card -->
+
+    <!-- Footer -->
+    <div class="text-center text-xs text-gray-400 mt-6">
+      🔒 Thông tin được bảo mật &nbsp;·&nbsp;
+      <a href="https://dautusanbong.com" class="hover:text-gray-600">dautusanbong.com</a>
+    </div>
+
+  </div>
+
+  <script>
+    // ===== STATE =====
+    let currentStep = 1;
+    const totalSteps = 5;
+    let answers = { ward:'', province:'', area:0, fields:{san5:0, san7:0, san11:0}, payback:'', name:'', phone:'', note:'' };
+
+    // ===== PROGRESS =====
+    function updateProgress(step) {
+      const pct = Math.round((step / totalSteps) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('step-label').textContent = `Bước ${step} / ${totalSteps}`;
+      document.getElementById('step-pct').textContent = pct + '%';
+    }
+
+    // ===== NAVIGATION =====
+    function showStep(step) {
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('step-' + step);
+      if (panel) panel.classList.add('active');
+
+      const navBtns = document.getElementById('nav-buttons');
+      const btnBack = document.getElementById('btn-back');
+      const btnNext = document.getElementById('btn-next');
+
+      if (step === 'success') {
+        navBtns.classList.add('hidden');
+        return;
+      }
+
+      navBtns.classList.remove('hidden');
+      btnBack.classList.toggle('hidden', step <= 1);
+
+      if (step === 5) {
+        btnNext.textContent = '✅ Gửi thông tin nhận báo giá';
+      } else {
+        btnNext.textContent = 'Tiếp theo →';
+      }
+      updateProgress(step);
+      validateCurrentStep();
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        if (currentStep === 3) buildFieldOptions();
+        if (currentStep === 5) buildSummary();
+        showStep(currentStep);
+      } else {
+        submitForm();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) { currentStep--; showStep(currentStep); }
+    }
+
+    // ===== VALIDATION =====
+    function validateCurrentStep() {
+      const btn = document.getElementById('btn-next');
+      let valid = false;
+      if (currentStep === 1) valid = !!document.getElementById('q-province').value && document.getElementById('q-ward').value.trim().length >= 2;
+      else if (currentStep === 2) valid = parseInt(document.getElementById('q-area').value) > 0;
+      else if (currentStep === 3) valid = answers.area < 600 || (answers.fields.san5+answers.fields.san7+answers.fields.san11) > 0;
+      else if (currentStep === 4) valid = !!answers.payback;
+      else if (currentStep === 5) {
+        const name = document.getElementById('q-name').value.trim();
+        const phone = document.getElementById('q-phone').value.trim();
+        valid = name.length >= 2 && phone.length >= 9;
+      }
+      btn.disabled = !valid;
+    }
+
+    function validateStep1() {
+      answers.ward = document.getElementById('q-ward').value.trim();
+      answers.province = document.getElementById('q-province').value;
+      validateCurrentStep();
+    }
+    function validateStep2() {
+      answers.area = parseInt(document.getElementById('q-area').value) || 0;
+      showAreaSuggestion();
+      validateCurrentStep();
+    }
+    function validateStep5() {
+      answers.name = document.getElementById('q-name').value.trim();
+      answers.phone = document.getElementById('q-phone').value.trim();
+      buildSummary();
+      validateCurrentStep();
+    }
+
+    // ===== AREA SUGGESTION =====
+    function showAreaSuggestion() {
+      const area = answers.area;
+      const box = document.getElementById('area-suggestion');
+      if (!area) { box.classList.add('hidden'); return; }
+
+      let msg = '', cls = '';
+      if (area < 600) {
+        msg = '⚠️ Diện tích nhỏ — khó làm sân tiêu chuẩn. Chúng tôi sẽ tư vấn phương án sân mini hoặc đa năng.';
+        cls = 'bg-yellow-50 border border-yellow-200 text-yellow-800';
+      } else if (area < 1200) {
+        msg = '✅ Phù hợp làm <strong>1–2 sân 5v5</strong>. Mô hình phổ biến, vốn vừa phải, hoàn vốn nhanh.';
+        cls = 'bg-brandBg border border-brand/20 text-gray-700';
+      } else if (area < 3000) {
+        msg = '✅ Đủ để làm <strong>nhiều sân 5v5</strong> hoặc <strong>1 sân 7v7</strong> kết hợp sân 5v5.';
+        cls = 'bg-brandBg border border-brand/20 text-gray-700';
+      } else if (area < 7000) {
+        msg = '✅ Quỹ đất tốt — có thể làm <strong>2–3 sân 7v7</strong> hoặc cụm sân bóng mini đầy đủ.';
+        cls = 'bg-brandBg border border-brand/20 text-gray-700';
+      } else {
+        msg = '🏆 Quỹ đất lớn — đủ để làm <strong>sân 11v11 chuẩn thi đấu</strong> kết hợp sân mini.';
+        cls = 'bg-blue-50 border border-blue-200 text-blue-800';
+      }
+      box.innerHTML = msg;
+      box.className = `mt-4 p-3 rounded-xl text-sm ${cls}`;
+      box.classList.remove('hidden');
+    }
+
+    // ===== FIELD OPTIONS (Step 3) =====
+    function calcFieldTypes() { /* called on area input */ }
+
+    function buildFieldOptions() {
+      const area = answers.area;
+      const container = document.getElementById('field-options');
+      const warning = document.getElementById('area-warning');
+      document.getElementById('area-display').textContent = area.toLocaleString('vi-VN') + ' m²';
+
+      if (area < 600) {
+        container.innerHTML = '';
+        warning.classList.remove('hidden');
+        answers.fields = {san5:0, san7:0, san11:0};
+        setTimeout(() => document.getElementById('btn-next').disabled = false, 50);
+        return;
+      }
+
+      warning.classList.add('hidden');
+      const types = [];
+      if (area >= 600) types.push({ key:'san5', label:'Sân 5v5 (20×40m)', icon:'⚽', note:'Cần ~800m²/sân', max: Math.floor(area/800) });
+      if (area >= 1200) types.push({ key:'san7', label:'Sân 7v7 (30×50m)', icon:'🏟️', note:'Cần ~1.500m²/sân', max: Math.floor(area/1500) });
+      if (area >= 6000) types.push({ key:'san11', label:'Sân 11v11 (68×105m)', icon:'🏆', note:'Cần ~7.000m²/sân', max: Math.floor(area/7000) });
+
+      container.innerHTML = types.map(t => `
+        <div class="choice-card p-4" id="card-${t.key}">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${t.icon}</span>
+              <div>
+                <p class="font-semibold text-gray-900">${t.label}</p>
+                <p class="text-xs text-gray-400">${t.note} · Tối đa ${t.max} sân</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <button class="qty-btn" onclick="changeQty('${t.key}',-1,${t.max},event)">−</button>
+              <span class="qty-val" id="qty-${t.key}">0</span>
+              <button class="qty-btn" onclick="changeQty('${t.key}',1,${t.max},event)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      validateCurrentStep();
+    }
+
+    function changeQty(key, delta, max, e) {
+      e.stopPropagation();
+      const current = answers.fields[key] || 0;
+      const next = Math.max(0, Math.min(max, current + delta));
+      answers.fields[key] = next;
+      document.getElementById('qty-' + key).textContent = next;
+      const card = document.getElementById('card-' + key);
+      card.classList.toggle('selected', next > 0);
+      validateCurrentStep();
+    }
+
+    // ===== PAYBACK SELECTION =====
+    function selectPayback(el, value) {
+      document.querySelectorAll('.payback-card').forEach(c => {
+        c.classList.remove('selected');
+        c.querySelector('.payback-radio').style.background = '';
+        c.querySelector('.payback-radio').style.borderColor = '';
+      });
+      el.classList.add('selected');
+      const radio = el.querySelector('.payback-radio');
+      radio.style.background = '#1a7a3c';
+      radio.style.borderColor = '#1a7a3c';
+      answers.payback = value;
+      validateCurrentStep();
+    }
+
+    // ===== SUMMARY (Step 5) =====
+    function buildSummary() {
+      const box = document.getElementById('summary-box');
+      const content = document.getElementById('summary-content');
+      const paybackLabels = { fast:'Dưới 12 tháng', normal:'12–18 tháng', slow:'Trên 18 tháng' };
+      const fieldText = [
+        answers.fields.san5 ? `${answers.fields.san5} sân 5v5` : null,
+        answers.fields.san7 ? `${answers.fields.san7} sân 7v7` : null,
+        answers.fields.san11 ? `${answers.fields.san11} sân 11v11` : null,
+      ].filter(Boolean).join(', ') || '(Chưa chọn)';
+
+      content.innerHTML = `
+        <p>📍 <span class="font-medium">${[answers.ward, answers.province].filter(Boolean).join(', ') || '—'}</span></p>
+        <p>📐 Diện tích: <span class="font-medium">${(answers.area||0).toLocaleString('vi-VN')} m²</span></p>
+        <p>🏟️ Loại sân: <span class="font-medium">${fieldText}</span></p>
+        <p>📈 Hoàn vốn: <span class="font-medium">${paybackLabels[answers.payback] || '—'}</span></p>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    // ===== SUBMIT =====
+    function submitForm() {
+      answers.name = document.getElementById('q-name').value.trim();
+      answers.phone = document.getElementById('q-phone').value.trim();
+      answers.note  = document.getElementById('q-note').value.trim();
+
+      // === Gửi về Google Forms / webhook / email API ===
+      // Thay YOUR_FORM_ID và entry IDs tương ứng
+      /*
+      const params = new URLSearchParams({
+        'entry.111111111': answers.province,
+        'entry.222222222': answers.area,
+        'entry.333333333': JSON.stringify(answers.fields),
+        'entry.444444444': answers.payback,
+        'entry.555555555': answers.name,
+        'entry.666666666': answers.phone,
+        'entry.777777777': answers.note,
+      });
+      fetch(`https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse?${params}`, {mode:'no-cors'});
+      */
+
+      console.log('Quiz submitted:', answers);
+
+      // Show success
+      document.getElementById('nav-buttons').classList.add('hidden');
+      showStep('success');
+      document.getElementById('step-success').classList.add('active');
+    }
+
+    // ===== INIT =====
+    showStep(1);
+  </script>
+</body>
+</html>

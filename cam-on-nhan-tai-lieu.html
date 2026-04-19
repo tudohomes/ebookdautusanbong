@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cảm ơn! | dautusanbong.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#1a7a3c',brandLight:'#22a050',brandBg:'#f0faf4'},fontFamily:{sans:['Be Vietnam Pro','sans-serif']}}}}</script>
+  <style>
+    body{font-family:'Be Vietnam Pro',sans-serif;}
+    @keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+    .pop{animation:pop .5s ease forwards;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .fade-up{animation:fadeUp .6s ease forwards;}
+    .fade-up-d1{animation:fadeUp .6s .15s ease both;}
+    .fade-up-d2{animation:fadeUp .6s .3s ease both;}
+    .btn-zalo{background:linear-gradient(135deg,#0068ff,#0050cc);transition:all .2s;}
+    .btn-zalo:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,104,255,.35);}
+    .btn-soft{transition:all .2s;}
+    .btn-soft:hover{background:#f3f4f6;}
+  </style>
+</head>
+<body class="bg-gradient-to-b from-brandBg to-white min-h-screen">
+
+  <!-- Top bar -->
+  <div class="bg-brand text-white text-center text-sm py-2 px-4">
+    ⚽ <strong>dautusanbong.com</strong> — Chuyên vật tư & thi công sân bóng cỏ nhân tạo
+  </div>
+
+  <div class="max-w-xl mx-auto px-4 py-12 text-center">
+
+    <!-- Icon -->
+    <div class="pop mb-6">
+      <div class="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center mx-auto border-4 border-brand">
+        <span class="text-3xl">📩</span>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="fade-up">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3">
+        Tài liệu đang trên đường đến!
+      </h1>
+      <p class="text-gray-500 text-sm mb-1">
+        Kiểm tra hộp thư trong <strong>2–5 phút</strong>. Nếu không thấy, hãy check thư mục <strong>Spam / Quảng cáo</strong>.
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <div class="my-8 fade-up-d1">
+      <div class="h-px bg-gray-200 relative">
+        <span class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brandBg px-4 text-sm text-gray-500 font-medium whitespace-nowrap">
+          Muốn nhanh hơn?
+        </span>
+      </div>
+    </div>
+
+    <!-- Zalo CTA -->
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-7 fade-up-d2">
+
+      <div class="text-4xl mb-4">💬</div>
+
+      <h2 class="text-xl font-bold text-gray-900 mb-3">
+        Nhắn Zalo để được tư vấn trực tiếp
+      </h2>
+
+      <p class="text-gray-500 text-sm mb-6 leading-relaxed">
+        Đội ngũ <strong>dautusanbong.com</strong> sẵn sàng hỗ trợ anh/chị mọi thắc mắc về chi phí, vật tư, quy trình thi công — ngay trên Zalo, không cần chờ email.
+      </p>
+
+      <!-- Benefits -->
+      <ul class="text-left space-y-2.5 mb-6 text-sm text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-brand mt-0.5 flex-shrink-0">✅</span>
+          Phản hồi trong vòng <strong>30 phút</strong> (giờ hành chính)
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-brand mt-0.5 flex-shrink-0">✅</span>
+          Hỏi trực tiếp về dự toán, vật tư, kinh nghiệm thi công
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-brand mt-0.5 flex-shrink-0">✅</span>
+          Nhận báo giá sơ bộ ngay trong hôm nay
+        </li>
+      </ul>
+
+      <!-- Zalo button -->
+      <a href="https://zalo.me/0974262599" target="_blank"
+         class="btn-zalo block w-full text-center text-white font-bold text-base py-4 rounded-xl shadow-md mb-4">
+        💬 Nhắn Zalo: 0974.262.599
+      </a>
+
+      <!-- Secondary links -->
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <a href="du-toan-xay-dung-san-bong.html"
+           class="btn-soft flex items-center justify-center gap-1.5 py-3 rounded-xl border border-gray-200 text-gray-600 font-medium hover:border-gray-300">
+          📊 Dự toán chi phí
+        </a>
+        <a href="tinh-hoa-von.html"
+           class="btn-soft flex items-center justify-center gap-1.5 py-3 rounded-xl border border-gray-200 text-gray-600 font-medium hover:border-gray-300">
+          📈 Tính hoà vốn
+        </a>
+      </div>
+
+      <p class="text-center text-xs text-gray-400 mt-4">
+        🔒 Thông tin chỉ dùng để hỗ trợ — không bán hay chia sẻ cho bên thứ ba
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-10 text-xs text-gray-400 fade-up-d2">
+      <p>© 2026 <a href="https://dautusanbong.com" class="text-brand hover:underline">dautusanbong.com</a></p>
+    </div>
+
+  </div>
+</body>
+</html>

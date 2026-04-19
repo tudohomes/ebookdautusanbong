@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự Toán Chi Phí Xây Dựng Sân Bóng Cỏ Nhân Tạo | dautusanbong.com</title>
+  <meta name="description" content="Công cụ tính dự toán chi phí xây dựng sân bóng đá cỏ nhân tạo online. Tính nhanh chi phí nền hạ, cỏ nhân tạo, lưới chắn bóng, hệ thống đèn.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#1a7a3c',brandLight:'#22a050',brandBg:'#f0faf4'},fontFamily:{sans:['Be Vietnam Pro','sans-serif']}}}}</script>
+  <style>
+    body{font-family:'Be Vietnam Pro',sans-serif;}
+    .field-input{border:2px solid #e5e7eb;border-radius:10px;padding:12px 16px;width:100%;font-size:1rem;transition:border-color .2s;outline:none;}
+    .field-input:focus{border-color:#22a050;}
+    .btn-calc{background:linear-gradient(135deg,#22a050,#1a7a3c);transition:all .2s;}
+    .btn-calc:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,160,80,.35);}
+    .section-header{background:#00993b;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px 8px 0 0;}
+    .table-row-alt:nth-child(even){background:#f9fafb;}
+    .total-row{background:#efefef;font-weight:700;}
+    .grand-total{background:#1a7a3c;color:#fff;font-weight:800;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in{animation:fadeIn .5s ease forwards;}
+    .input-group label{display:block;font-size:.8rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+    .tab-btn{padding:8px 16px;border-radius:8px;font-weight:600;font-size:.9rem;transition:all .2s;cursor:pointer;border:2px solid #e5e7eb;color:#6b7280;}
+    .tab-btn.active{background:#1a7a3c;color:#fff;border-color:#1a7a3c;}
+    .disclaimer{font-size:.75rem;color:#9ca3af;line-height:1.6;}
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Top bar -->
+  <div class="bg-brand text-white text-center text-sm py-2 px-4">
+    ⚽ <strong>dautusanbong.com</strong> — Chuyên vật tư & thi công sân bóng cỏ nhân tạo &nbsp;|&nbsp;
+    <a href="https://zalo.me/0974262599" class="underline font-semibold">Zalo: 0974.262.599</a>
+  </div>
+
+  <div class="max-w-2xl mx-auto px-4 py-10">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <a href="https://dautusanbong.com" class="inline-block mb-4">
+        <span class="text-brand font-bold text-lg">⚽ dautusanbong.com</span>
+      </a>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
+        Công cụ dự toán chi phí sân bóng cỏ nhân tạo
+      </h1>
+      <p class="text-gray-500 text-sm">Nhập thông số — nhận ngay bảng dự toán chi tiết theo từng hạng mục</p>
+    </div>
+
+    <!-- Input card -->
+    <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+
+      <h2 class="font-bold text-gray-800 text-lg mb-5 pb-3 border-b border-gray-100">⚙️ Thông số dự án</h2>
+
+      <!-- Field type tabs -->
+      <div class="input-group mb-5">
+        <label>Loại sân muốn xây</label>
+        <div class="flex gap-2 flex-wrap">
+          <button class="tab-btn active" onclick="selectType('5v5', this)">⚽ Sân 5v5</button>
+          <button class="tab-btn" onclick="selectType('7v7', this)">🏟️ Sân 7v7</button>
+          <button class="tab-btn" onclick="selectType('11v11', this)">🏆 Sân 11v11</button>
+        </div>
+        <p id="field-size-note" class="text-xs text-gray-400 mt-2">Kích thước tiêu chuẩn: 20×40m (800m²/sân)</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-5">
+        <!-- Number of fields -->
+        <div class="input-group">
+          <label>Số lượng sân</label>
+          <div class="flex items-center gap-2">
+            <button onclick="changeCount(-1)" class="w-10 h-10 rounded-lg border-2 border-gray-200 font-bold text-lg hover:border-brand transition">−</button>
+            <input type="number" id="field-count" value="1" min="1" max="10"
+              class="field-input text-center font-bold text-lg" style="padding:10px 8px;" oninput="calculate()">
+            <button onclick="changeCount(1)" class="w-10 h-10 rounded-lg border-2 border-gray-200 font-bold text-lg hover:border-brand transition">+</button>
+          </div>
+        </div>
+
+        <!-- Foundation type -->
+        <div class="input-group">
+          <label>Hiện trạng nền</label>
+          <select id="foundation" class="field-input" onchange="calculate()">
+            <option value="dirt">Nền đất (cần san lấp)</option>
+            <option value="concrete">Nền bê tông sẵn</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grass quality -->
+      <div class="input-group mb-5">
+        <label>Chất lượng cỏ nhân tạo</label>
+        <div class="flex gap-2 flex-wrap">
+          <button class="tab-btn" onclick="selectGrass('standard', this)">Tiêu chuẩn</button>
+          <button class="tab-btn active" onclick="selectGrass('premium', this)">Cao cấp ⭐ Phổ biến</button>
+          <button class="tab-btn" onclick="selectGrass('fifa', this)">FIFA Pro</button>
+        </div>
+        <p id="grass-note" class="text-xs text-gray-400 mt-2">Dtex 8800 · sợi 50mm · bảo hành 5 năm</p>
+      </div>
+
+      <!-- Region -->
+      <div class="input-group mb-5">
+        <label>Khu vực thi công</label>
+        <select id="region" class="field-input" onchange="calculate()">
+          <option value="south">Miền Nam (TP.HCM, Bình Dương, Đồng Nai...)</option>
+          <option value="central">Miền Trung (Đà Nẵng, Huế, Khánh Hòa...)</option>
+          <option value="north">Miền Bắc (Hà Nội, Hải Phòng, Bắc Ninh...)</option>
+          <option value="remote">Vùng xa / miền núi</option>
+        </select>
+      </div>
+
+      <button onclick="calculate()"
+        class="btn-calc w-full text-white font-bold py-4 rounded-xl shadow-md text-base">
+        📊 Tính dự toán ngay
+      </button>
+    </div>
+
+    <!-- Result card -->
+    <div id="result-card" class="hidden fade-in">
+
+      <!-- Result header -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden mb-4">
+        <div class="bg-brand text-white p-5 text-center">
+          <p class="text-sm opacity-80 mb-1">Tổng vốn đầu tư ước tính</p>
+          <p id="grand-total-display" class="text-3xl font-extrabold"></p>
+          <p class="text-xs opacity-70 mt-1" id="result-subtitle"></p>
+        </div>
+
+        <!-- Section breakdown -->
+        <div class="p-5 space-y-4">
+
+          <!-- Section A -->
+          <div id="section-a" class="rounded-xl overflow-hidden border border-gray-100">
+            <div class="section-header text-sm">A — THI CÔNG NỀN HẠ</div>
+            <div id="rows-a" class="text-sm"></div>
+            <div class="total-row flex justify-between px-4 py-2.5 text-sm border-t border-gray-200">
+              <span>TỔNG (A)</span>
+              <span id="total-a"></span>
+            </div>
+          </div>
+
+          <!-- Section B -->
+          <div class="rounded-xl overflow-hidden border border-gray-100">
+            <div class="section-header text-sm">B — LẮP ĐẶT MẶT CỎ NHÂN TẠO</div>
+            <div id="rows-b" class="text-sm"></div>
+            <div class="total-row flex justify-between px-4 py-2.5 text-sm border-t border-gray-200">
+              <span>TỔNG (B)</span>
+              <span id="total-b"></span>
+            </div>
+          </div>
+
+          <!-- Section C -->
+          <div class="rounded-xl overflow-hidden border border-gray-100">
+            <div class="section-header text-sm">C — LƯỚI CHẮN BÓNG & KHUNG THÀNH</div>
+            <div id="rows-c" class="text-sm"></div>
+            <div class="total-row flex justify-between px-4 py-2.5 text-sm border-t border-gray-200">
+              <span>TỔNG (C)</span>
+              <span id="total-c"></span>
+            </div>
+          </div>
+
+          <!-- Section D -->
+          <div class="rounded-xl overflow-hidden border border-gray-100">
+            <div class="section-header text-sm">D — HỆ THỐNG ĐÈN ĐIỆN CHIẾU SÁNG</div>
+            <div id="rows-d" class="text-sm"></div>
+            <div class="total-row flex justify-between px-4 py-2.5 text-sm border-t border-gray-200">
+              <span>TỔNG (D)</span>
+              <span id="total-d"></span>
+            </div>
+          </div>
+
+          <!-- Grand total summary -->
+          <div class="grand-total rounded-xl px-4 py-4 flex justify-between items-center">
+            <span class="text-base">TỔNG VỐN ĐẦU TƯ ƯỚC TÍNH</span>
+            <span id="grand-total-row" class="text-lg font-extrabold"></span>
+          </div>
+
+          <!-- Disclaimers -->
+          <div class="disclaimer space-y-1.5 px-1">
+            <p>* Dự toán chưa bao gồm thuế GTGT (VAT 10%)</p>
+            <p>* Chi phí thực tế có thể dao động ±15% tùy hiện trạng địa hình, khoảng cách vận chuyển và thời điểm thi công</p>
+            <p>* Chưa bao gồm: hàng rào bảo vệ, nhà vệ sinh, phòng thay đồ, bãi xe, biển hiệu</p>
+            <p>* Dự toán có giá trị tham khảo trong vòng 30 ngày</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="font-bold text-gray-900 mb-2">Muốn có báo giá chính xác cho dự án của anh/chị?</p>
+        <p class="text-gray-500 text-sm mb-5">Chúng tôi sẽ lập bảng dự toán riêng theo đúng diện tích và hiện trạng thực tế</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="https://zalo.me/0974262599" target="_blank"
+             class="btn-calc flex-1 text-center text-white font-bold py-3.5 rounded-xl shadow-md">
+            💬 Gửi Zalo nhận báo giá ngay
+          </a>
+          <a href="quiz-bao-gia.html"
+             class="flex-1 text-center py-3.5 rounded-xl border-2 border-brand text-brand font-bold hover:bg-brandBg transition">
+            📋 Điền form nhận báo giá chi tiết
+          </a>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">🔒 Hoàn toàn miễn phí — không ràng buộc</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-xs text-gray-400">
+      <p>© 2026 <a href="https://dautusanbong.com" class="text-brand hover:underline">dautusanbong.com</a> — Chuyên vật tư & thi công sân bóng cỏ nhân tạo</p>
+      <p class="mt-1">
+        <a href="tinh-hoa-von.html" class="hover:text-gray-600">📈 Tính thời gian hoà vốn</a>
+        &nbsp;·&nbsp;
+        <a href="quiz-bao-gia.html" class="hover:text-gray-600">📋 Nhận báo giá</a>
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    // ===== STATE =====
+    let fieldType = '5v5';
+    let grassQuality = 'premium';
+
+    // Field specs [width, length, area_m2]
+    const FIELD_SPECS = {
+      '5v5':  { w:20, l:40, area:800,  label:'5v5 (20×40m)',  lamps:12, poles:4, goals:2 },
+      '7v7':  { w:30, l:50, area:1500, label:'7v7 (30×50m)',  lamps:20, poles:8, goals:2 },
+      '11v11':{ w:68, l:105,area:7140, label:'11v11 (68×105m)', lamps:40, poles:12, goals:2 },
+    };
+
+    // Grass price per m²
+    const GRASS_PRICE = { standard:105000, premium:135000, fifa:185000 };
+    const GRASS_NOTE  = {
+      standard:'Dtex 7000 · sợi 40mm · bảo hành 3 năm',
+      premium: 'Dtex 8800 · sợi 50mm · bảo hành 5 năm',
+      fifa:    'Dtex 12000 · sợi 55mm · chuẩn FIFA · bảo hành 8 năm',
+    };
+
+    // Region transport multiplier
+    const REGION_MUL = { south:1.0, north:1.1, central:1.15, remote:1.3 };
+
+    function selectType(type, btn) {
+      fieldType = type;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.closest('.input-group') === btn.closest('.input-group')) b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      const spec = FIELD_SPECS[type];
+      document.getElementById('field-size-note').textContent =
+        `Kích thước tiêu chuẩn: ${spec.w}×${spec.l}m (${spec.area.toLocaleString('vi-VN')}m²/sân)`;
+      calculate();
+    }
+
+    function selectGrass(quality, btn) {
+      grassQuality = quality;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.closest('.input-group') === btn.closest('.input-group')) b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      document.getElementById('grass-note').textContent = GRASS_NOTE[quality];
+      calculate();
+    }
+
+    function changeCount(delta) {
+      const input = document.getElementById('field-count');
+      const val = Math.max(1, Math.min(10, (parseInt(input.value)||1) + delta));
+      input.value = val;
+      calculate();
+    }
+
+    function fmt(n) {
+      return n.toLocaleString('vi-VN') + ' đ';
+    }
+
+    function row(label, unit, qty, unitPrice, sub) {
+      const total = sub !== undefined ? sub : qty * unitPrice;
+      return `<div class="table-row-alt flex gap-2 px-4 py-2.5 border-b border-gray-50">
+        <span class="flex-1 text-gray-700">${label}</span>
+        <span class="text-gray-400 text-xs w-12 text-right">${unit}</span>
+        <span class="text-gray-400 text-xs w-10 text-right">${typeof qty === 'number' ? qty.toLocaleString('vi-VN') : qty}</span>
+        <span class="font-semibold text-gray-800 w-28 text-right">${fmt(total)}</span>
+      </div>`;
+    }
+
+    function calculate() {
+      const count  = parseInt(document.getElementById('field-count').value) || 1;
+      const foundation = document.getElementById('foundation').value;
+      const region = document.getElementById('region').value;
+      const mul    = REGION_MUL[region];
+      const spec   = FIELD_SPECS[fieldType];
+      const area   = spec.area;
+      const totalArea = area * count;
+
+      // === A: Nền hạ ===
+      let rowsA = '', totalA = 0;
+      if (foundation === 'dirt') {
+        const items = [
+          { label:'Đá base và đá mi',       unit:'m³', qty: Math.round(totalArea*0.16),  up:350000 },
+          { label:'Xây dựng bó vỉa quanh sân', unit:'mét', qty: Math.round(2*(spec.w+spec.l)*count), up:120000 },
+          { label:'Xe lu & ủi san nền',      unit:'sân', qty:count,  up:9000000 },
+          { label:'Nhân công gạt nền đá mi', unit:'sân', qty:count,  up:10500000 },
+        ];
+        items.forEach(i => {
+          const sub = Math.round(i.qty * i.up * mul);
+          rowsA += row(i.label, i.unit, i.qty, i.up, sub);
+          totalA += sub;
+        });
+      } else {
+        const items = [
+          { label:'Vệ sinh & chuẩn bị mặt bằng', unit:'sân', qty:count, up:3000000 },
+          { label:'Xây dựng bó vỉa quanh sân',   unit:'mét', qty: Math.round(2*(spec.w+spec.l)*count), up:120000 },
+        ];
+        items.forEach(i => {
+          const sub = Math.round(i.qty * i.up * mul);
+          rowsA += row(i.label, i.unit, i.qty, i.up, sub);
+          totalA += sub;
+        });
+      }
+
+      // === B: Cỏ nhân tạo ===
+      const grassUp = GRASS_PRICE[grassQuality];
+      const rubberKg = totalArea * 5;
+      const adhesiveRolls = Math.ceil(totalArea / 1500);
+      const glueBoxes = Math.ceil(totalArea / 215);
+      const sandM3 = Math.round(totalArea * 0.025);
+      const transportCost = Math.round((15000000 + totalArea * 500) * mul);
+
+      const itemsB = [
+        { label:`Cỏ nhân tạo (${GRASS_NOTE[grassQuality].split('·')[0].trim()})`, unit:'m²', qty:totalArea, up:grassUp },
+        { label:'Bạt dán cỏ (nhập khẩu)',        unit:'cuộn', qty:adhesiveRolls, up:1350000 },
+        { label:'Keo dán (thùng 15kg)',            unit:'thùng', qty:glueBoxes,  up:1130000 },
+        { label:'Hạt cao su (5kg/m²)',             unit:'kg',   qty:rubberKg,    up:5000 },
+        { label:'Cát sàng',                        unit:'m³',   qty:sandM3,      up:350000 },
+        { label:'Nhân công & thiết bị lắp đặt',   unit:'m²',   qty:totalArea,   up:18000 },
+        { label:'Vận chuyển vật tư tận nơi',      unit:'chuyến', qty:Math.ceil(totalArea/1000), up:transportCost/Math.ceil(totalArea/1000) },
+      ];
+      let rowsB = '', totalB = 0;
+      itemsB.forEach(i => {
+        const sub = Math.round(i.qty * i.up);
+        rowsB += row(i.label, i.unit, i.qty, i.up, sub);
+        totalB += sub;
+      });
+
+      // === C: Lưới & Khung thành ===
+      const perimeter = 2 * (spec.w + spec.l) * count;
+      const netArea   = perimeter * 6;
+      const netLow    = Math.round(perimeter * 2 * count);
+      const itemsC = [
+        { label:'Lưới chắn bóng quanh sân (sợi gân UV)',    unit:'m²', qty:netArea, up:9300 },
+        { label:'Lưới chịu lực tầng dưới (cao 2m)',         unit:'m²', qty:netLow,  up:13000 },
+        { label:'Cáp căng lưới (Ø8mm + ốc siết)',           unit:'mét', qty:Math.round(perimeter*1.2), up:7500 },
+        { label:`Khung thành sân ${fieldType} (sơn trắng)`, unit:'bộ', qty:2*count, up:fieldType==='11v11'?12000000:5000000 },
+        { label:'Lưới khung thành (sợi 4ly)',               unit:'bộ', qty:2*count, up:fieldType==='11v11'?3000000:1300000 },
+        { label:'Thi công lắp đặt lưới & khung thành',      unit:'sân', qty:count,  up:4000000 },
+      ];
+      let rowsC = '', totalC = 0;
+      itemsC.forEach(i => {
+        const sub = Math.round(i.qty * i.up * (i.unit==='sân'||i.unit==='bộ'?mul:1));
+        rowsC += row(i.label, i.unit, i.qty, i.up, sub);
+        totalC += sub;
+      });
+
+      // === D: Đèn ===
+      const lampCount  = spec.lamps * count;
+      const poleCount  = spec.poles * count;
+      const itemsD = [
+        { label:'Đèn LED 200W (bảo hành 2 năm, 1 đổi 1)', unit:'bộ',  qty:lampCount, up:1500000 },
+        { label:'Cột bê tông (vận chuyển + trồng trụ)',    unit:'trụ', qty:poleCount, up:Math.round(5500000*mul) },
+        { label:'Giá đỡ đèn',                              unit:'bộ',  qty:lampCount, up:200000 },
+        { label:'Hệ thống dây điện & tủ điều khiển',      unit:'sân', qty:count,     up:9000000 },
+        { label:'Thi công lắp đặt điện',                  unit:'sân', qty:count,     up:4000000 },
+      ];
+      let rowsD = '', totalD = 0;
+      itemsD.forEach(i => {
+        const sub = Math.round(i.qty * i.up);
+        rowsD += row(i.label, i.unit, i.qty, i.up, sub);
+        totalD += sub;
+      });
+
+      const grandTotal = totalA + totalB + totalC + totalD;
+
+      // Update DOM
+      document.getElementById('rows-a').innerHTML = rowsA;
+      document.getElementById('rows-b').innerHTML = rowsB;
+      document.getElementById('rows-c').innerHTML = rowsC;
+      document.getElementById('rows-d').innerHTML = rowsD;
+      document.getElementById('total-a').textContent = fmt(totalA);
+      document.getElementById('total-b').textContent = fmt(totalB);
+      document.getElementById('total-c').textContent = fmt(totalC);
+      document.getElementById('total-d').textContent = fmt(totalD);
+      document.getElementById('grand-total-row').textContent = fmt(grandTotal);
+      document.getElementById('grand-total-display').textContent = fmt(grandTotal);
+      document.getElementById('result-subtitle').textContent =
+        `${count} sân ${FIELD_SPECS[fieldType].label} · Cỏ ${grassQuality === 'standard' ? 'tiêu chuẩn' : grassQuality === 'premium' ? 'cao cấp' : 'FIFA Pro'}`;
+
+      // Show result
+      const card = document.getElementById('result-card');
+      card.classList.remove('hidden');
+      card.classList.remove('fade-in');
+      void card.offsetWidth; // reflow
+      card.classList.add('fade-in');
+      setTimeout(() => card.scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+    }
+
+    // Auto-calculate on load
+    window.addEventListener('load', calculate);
+  </script>
+</body>
+</html>

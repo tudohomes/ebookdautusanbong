@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính Thời Gian Hoà Vốn Sân Bóng | dautusanbong.com</title>
+  <meta name="description" content="Công cụ tính thời gian hoà vốn đầu tư sân bóng đá cỏ nhân tạo. Nhập vốn đầu tư, số trận mỗi ngày, giá thuê sân — ra ngay doanh thu tháng và số tháng hoàn vốn.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{colors:{brand:'#1a7a3c',brandLight:'#22a050',brandBg:'#f0faf4'},fontFamily:{sans:['Be Vietnam Pro','sans-serif']}}}}</script>
+  <style>
+    body{font-family:'Be Vietnam Pro',sans-serif;}
+    .field-input{border:2px solid #e5e7eb;border-radius:10px;padding:12px 16px;width:100%;font-size:1rem;transition:border-color .2s;outline:none;}
+    .field-input:focus{border-color:#22a050;}
+    .btn-calc{background:linear-gradient(135deg,#22a050,#1a7a3c);transition:all .2s;}
+    .btn-calc:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,160,80,.35);}
+    .kpi-card{border-radius:14px;padding:16px 20px;}
+    .range-input{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:#e5e7eb;outline:none;}
+    .range-input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#1a7a3c;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+    .range-input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#1a7a3c;cursor:pointer;border:none;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in{animation:fadeIn .5s ease forwards;}
+    .input-group label{display:block;font-size:.8rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+    .progress-bar{height:20px;border-radius:10px;background:#e5e7eb;overflow:hidden;position:relative;}
+    .progress-fill{height:100%;border-radius:10px;transition:width .8s ease;}
+    .timeline-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+    .disclaimer{font-size:.75rem;color:#9ca3af;line-height:1.6;}
+    .tab-btn{padding:7px 14px;border-radius:8px;font-weight:600;font-size:.85rem;transition:all .2s;cursor:pointer;border:2px solid #e5e7eb;color:#6b7280;}
+    .tab-btn.active{background:#1a7a3c;color:#fff;border-color:#1a7a3c;}
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Top bar -->
+  <div class="bg-brand text-white text-center text-sm py-2 px-4">
+    ⚽ <strong>dautusanbong.com</strong> — Chuyên vật tư & thi công sân bóng cỏ nhân tạo &nbsp;|&nbsp;
+    <a href="https://zalo.me/0974262599" class="underline font-semibold">Zalo: 0974.262.599</a>
+  </div>
+
+  <div class="max-w-2xl mx-auto px-4 py-10">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <a href="https://dautusanbong.com" class="inline-block mb-4">
+        <span class="text-brand font-bold text-lg">⚽ dautusanbong.com</span>
+      </a>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
+        Tính thời gian hoà vốn sân bóng
+      </h1>
+      <p class="text-gray-500 text-sm">Nhập số liệu dự án — nhận ngay ước tính doanh thu và điểm hoà vốn</p>
+    </div>
+
+    <!-- Input card -->
+    <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+
+      <h2 class="font-bold text-gray-800 text-lg mb-5 pb-3 border-b border-gray-100">💰 Thông số đầu tư & vận hành</h2>
+
+      <!-- Investment -->
+      <div class="input-group mb-5">
+        <label>Tổng vốn đầu tư (đồng)</label>
+        <div class="relative">
+          <input type="number" id="investment" value="800000000" step="50000000"
+            class="field-input pr-16" oninput="syncSlider('investment-slider', this.value, 200000000, 5000000000); calculate()">
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium text-sm">VNĐ</span>
+        </div>
+        <input type="range" id="investment-slider" min="200000000" max="5000000000" step="50000000"
+          value="800000000" class="range-input mt-3"
+          oninput="document.getElementById('investment').value=this.value; calculate()">
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span>200 triệu</span><span>5 tỷ</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-5">
+        <!-- Number of fields -->
+        <div class="input-group">
+          <label>Số sân</label>
+          <div class="flex gap-2 flex-wrap">
+            <button class="tab-btn active" onclick="setFields(1,this)">1 sân</button>
+            <button class="tab-btn" onclick="setFields(2,this)">2 sân</button>
+            <button class="tab-btn" onclick="setFields(3,this)">3 sân</button>
+            <button class="tab-btn" onclick="setFields(4,this)">4+ sân</button>
+          </div>
+        </div>
+
+        <!-- Field type for rental context -->
+        <div class="input-group">
+          <label>Loại sân</label>
+          <select id="field-type" class="field-input" onchange="applyDefaults(); calculate()">
+            <option value="5v5">Sân 5v5</option>
+            <option value="7v7">Sân 7v7</option>
+            <option value="11v11">Sân 11v11</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Rental price -->
+      <div class="input-group mb-5">
+        <label>Giá thuê sân / giờ (đồng)</label>
+        <div class="relative">
+          <input type="number" id="price-per-slot" value="250000" step="10000"
+            class="field-input pr-16" oninput="syncSlider('price-slider', this.value, 50000, 1000000); calculate()">
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium text-sm">đ/giờ</span>
+        </div>
+        <input type="range" id="price-slider" min="50000" max="1000000" step="10000"
+          value="250000" class="range-input mt-3"
+          oninput="document.getElementById('price-per-slot').value=this.value; calculate()">
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span>50k</span><span>1 triệu</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-5">
+        <!-- Slots per day per field -->
+        <div class="input-group">
+          <label>Số giờ thuê / ngày / sân</label>
+          <div class="relative">
+            <input type="number" id="slots-per-day" value="8" min="1" max="18"
+              class="field-input pr-12" oninput="calculate()">
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm">giờ</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-1">Thực tế TB: 6–10 giờ/ngày</p>
+        </div>
+
+        <!-- Operating days -->
+        <div class="input-group">
+          <label>Số ngày hoạt động / tháng</label>
+          <div class="relative">
+            <input type="number" id="days-per-month" value="28" min="1" max="31"
+              class="field-input pr-12" oninput="calculate()">
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm">ngày</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operating costs -->
+      <div class="input-group mb-5">
+        <label>Chi phí vận hành / tháng (đồng)</label>
+        <div class="relative">
+          <input type="number" id="monthly-cost" value="25000000" step="1000000"
+            class="field-input pr-16" oninput="syncSlider('cost-slider', this.value, 0, 200000000); calculate()">
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium text-sm">VNĐ</span>
+        </div>
+        <input type="range" id="cost-slider" min="0" max="200000000" step="1000000"
+          value="25000000" class="range-input mt-3"
+          oninput="document.getElementById('monthly-cost').value=this.value; calculate()">
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span>0</span><span>200 triệu</span>
+        </div>
+        <p class="text-xs text-gray-400 mt-2">💡 Bao gồm: tiền điện, nhân viên, bảo trì, thuê đất (nếu có)</p>
+      </div>
+
+      <!-- Occupancy rate -->
+      <div class="input-group mb-6">
+        <label>Tỷ lệ lấp đầy ước tính</label>
+        <div class="flex items-center gap-3">
+          <input type="range" id="occupancy" min="10" max="100" step="5" value="65"
+            class="range-input flex-1" oninput="document.getElementById('occ-display').textContent=this.value+'%'; calculate()">
+          <span id="occ-display" class="font-bold text-brand text-lg w-14 text-right">65%</span>
+        </div>
+        <div class="flex justify-between text-xs text-gray-400 mt-1">
+          <span>10%</span>
+          <span>TB thực tế: 50–70%</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <button onclick="calculate()"
+        class="btn-calc w-full text-white font-bold py-4 rounded-xl shadow-md text-base">
+        📈 Tính ngay
+      </button>
+    </div>
+
+    <!-- Result card -->
+    <div id="result-card" class="hidden fade-in space-y-4">
+
+      <!-- KPI grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="kpi-card bg-brand text-white text-center">
+          <p class="text-xs opacity-70 mb-1">Doanh thu / tháng</p>
+          <p id="kpi-revenue" class="text-2xl font-extrabold"></p>
+          <p class="text-xs opacity-60 mt-1">(tỷ lệ lấp đầy thực tế)</p>
+        </div>
+        <div class="kpi-card bg-white border border-gray-100 shadow text-center">
+          <p class="text-xs text-gray-400 mb-1">Chi phí / tháng</p>
+          <p id="kpi-cost" class="text-2xl font-extrabold text-gray-800"></p>
+          <p class="text-xs text-gray-400 mt-1">vận hành + khấu hao</p>
+        </div>
+        <div class="kpi-card bg-white border border-gray-100 shadow text-center">
+          <p class="text-xs text-gray-400 mb-1">Lợi nhuận / tháng</p>
+          <p id="kpi-profit" class="text-2xl font-extrabold"></p>
+          <p id="kpi-margin" class="text-xs text-gray-400 mt-1"></p>
+        </div>
+        <div class="kpi-card bg-white border border-gray-100 shadow text-center">
+          <p class="text-xs text-gray-400 mb-1">Thời gian hoà vốn</p>
+          <p id="kpi-breakeven" class="text-2xl font-extrabold text-brand"></p>
+          <p id="kpi-breakeven-sub" class="text-xs text-gray-400 mt-1"></p>
+        </div>
+      </div>
+
+      <!-- Scenario comparison -->
+      <div class="bg-white rounded-2xl shadow-md p-5">
+        <h3 class="font-bold text-gray-800 mb-4">📊 So sánh 3 kịch bản</h3>
+        <div class="space-y-3" id="scenarios"></div>
+      </div>
+
+      <!-- Monthly breakdown table -->
+      <div class="bg-white rounded-2xl shadow-md p-5">
+        <h3 class="font-bold text-gray-800 mb-4">💵 Chi tiết thu chi hàng tháng</h3>
+        <div id="breakdown-table" class="text-sm space-y-2"></div>
+      </div>
+
+      <!-- Recovery timeline -->
+      <div class="bg-white rounded-2xl shadow-md p-5">
+        <h3 class="font-bold text-gray-800 mb-4">🗓️ Lộ trình hoàn vốn</h3>
+        <div id="timeline" class="space-y-2 text-sm"></div>
+      </div>
+
+      <!-- Tips -->
+      <div class="bg-brandBg rounded-2xl border border-brand/20 p-5">
+        <h3 class="font-bold text-brand mb-3">💡 Gợi ý tối ưu hoàn vốn</h3>
+        <div id="tips" class="space-y-2 text-sm text-gray-700"></div>
+      </div>
+
+      <!-- Disclaimers -->
+      <div class="disclaimer space-y-1 px-1">
+        <p>* Kết quả tính toán mang tính tham khảo, thực tế có thể dao động tùy vị trí, cạnh tranh và chiến lược vận hành.</p>
+        <p>* Doanh thu chưa trừ thuế thu nhập doanh nghiệp.</p>
+        <p>* Khấu hao tính theo đường thẳng trong 8 năm (cỏ nhân tạo).</p>
+      </div>
+
+      <!-- CTA -->
+      <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="font-bold text-gray-900 mb-2">Muốn có bảng dự toán chi tiết cho dự án thực tế?</p>
+        <p class="text-gray-500 text-sm mb-5">Đội ngũ dautusanbong.com sẽ phân tích ROI và tư vấn phương án vật tư tối ưu cho anh/chị</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="https://zalo.me/0974262599" target="_blank"
+             class="btn-calc flex-1 text-center text-white font-bold py-3.5 rounded-xl shadow-md">
+            💬 Nhắn Zalo tư vấn ngay
+          </a>
+          <a href="quiz-bao-gia.html"
+             class="flex-1 text-center py-3.5 rounded-xl border-2 border-brand text-brand font-bold hover:bg-brandBg transition">
+            📋 Nhận báo giá chi tiết
+          </a>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">🔒 Hoàn toàn miễn phí — không ràng buộc</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-xs text-gray-400">
+      <p>© 2026 <a href="https://dautusanbong.com" class="text-brand hover:underline">dautusanbong.com</a> — Chuyên vật tư & thi công sân bóng cỏ nhân tạo</p>
+      <p class="mt-1">
+        <a href="du-toan-xay-dung-san-bong.html" class="hover:text-gray-600">📊 Dự toán chi phí xây dựng</a>
+        &nbsp;·&nbsp;
+        <a href="quiz-bao-gia.html" class="hover:text-gray-600">📋 Nhận báo giá</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    let numFields = 1;
+
+    function setFields(n, btn) {
+      numFields = n;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.closest('.input-group') === btn.closest('.input-group')) b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      calculate();
+    }
+
+    function applyDefaults() {
+      const type = document.getElementById('field-type').value;
+      const defaults = { '5v5':{ price:250000, slots:8 }, '7v7':{ price:400000, slots:8 }, '11v11':{ price:1200000, slots:6 } };
+      const d = defaults[type];
+      document.getElementById('price-per-slot').value = d.price;
+      document.getElementById('price-slider').value = d.price;
+      document.getElementById('slots-per-day').value = d.slots;
+    }
+
+    function syncSlider(sliderId, value, min, max) {
+      const slider = document.getElementById(sliderId);
+      const clamped = Math.max(min, Math.min(max, Number(value)));
+      slider.value = clamped;
+    }
+
+    function fmtM(n) {
+      if (n >= 1000000000) return (n/1000000000).toFixed(2).replace('.00','') + ' tỷ';
+      if (n >= 1000000)    return Math.round(n/1000000) + ' triệu';
+      return Math.round(n/1000) + 'k';
+    }
+    function fmt(n) { return n.toLocaleString('vi-VN') + ' đ'; }
+
+    function calculate() {
+      const investment  = Number(document.getElementById('investment').value) || 0;
+      const pricePerSlot= Number(document.getElementById('price-per-slot').value) || 0;
+      const slotsPerDay = Number(document.getElementById('slots-per-day').value) || 0;
+      const daysPerMonth= Number(document.getElementById('days-per-month').value) || 28;
+      const monthlyCost = Number(document.getElementById('monthly-cost').value) || 0;
+      const occupancy   = Number(document.getElementById('occupancy').value) / 100;
+      const fields      = numFields;
+
+      // Revenue calculations
+      const maxMonthlyRevenue = pricePerSlot * slotsPerDay * daysPerMonth * fields;
+      const actualRevenue     = Math.round(maxMonthlyRevenue * occupancy);
+
+      // Depreciation (8-year straight-line)
+      const monthlyDepreciation = Math.round(investment / (8 * 12));
+      const totalMonthlyExpense = monthlyCost + monthlyDepreciation;
+
+      const monthlyProfit = actualRevenue - totalMonthlyExpense;
+      const profitMargin  = actualRevenue > 0 ? Math.round(monthlyProfit / actualRevenue * 100) : 0;
+
+      // Break-even: only on investment, not ongoing costs
+      const netMonthly = actualRevenue - monthlyCost;
+      const breakEvenMonths = netMonthly > 0 ? Math.ceil(investment / netMonthly) : Infinity;
+
+      // Update KPIs
+      document.getElementById('kpi-revenue').textContent = fmtM(actualRevenue);
+      document.getElementById('kpi-cost').textContent = fmtM(totalMonthlyExpense);
+
+      const profitEl = document.getElementById('kpi-profit');
+      profitEl.textContent = fmtM(Math.abs(monthlyProfit));
+      profitEl.className = `text-2xl font-extrabold ${monthlyProfit >= 0 ? 'text-brand' : 'text-red-500'}`;
+      document.getElementById('kpi-margin').textContent = monthlyProfit >= 0
+        ? `Biên lợi nhuận ${profitMargin}%`
+        : `⚠️ Đang lỗ ${fmtM(Math.abs(monthlyProfit))}/tháng`;
+
+      const beEl = document.getElementById('kpi-breakeven');
+      const beSubEl = document.getElementById('kpi-breakeven-sub');
+      if (breakEvenMonths === Infinity || breakEvenMonths > 300) {
+        beEl.textContent = '∞';
+        beSubEl.textContent = 'Cần tăng tỷ lệ lấp đầy';
+      } else {
+        const years = Math.floor(breakEvenMonths / 12);
+        const months = breakEvenMonths % 12;
+        beEl.textContent = breakEvenMonths + ' tháng';
+        beSubEl.textContent = years > 0 ? `(${years} năm ${months > 0 ? months + ' tháng' : ''})` : `(${months} tháng)`;
+      }
+
+      // Scenarios
+      const scenarios = [
+        { label:'🔴 Thấp (40% lấp đầy)', occ:0.4 },
+        { label:'🟡 Trung bình (65%)',    occ:0.65 },
+        { label:'🟢 Tốt (85%)',           occ:0.85 },
+      ];
+      document.getElementById('scenarios').innerHTML = scenarios.map(s => {
+        const rev   = Math.round(maxMonthlyRevenue * s.occ);
+        const net   = rev - monthlyCost;
+        const be    = net > 0 ? Math.ceil(investment / net) : null;
+        const pct   = Math.round(s.occ * 100);
+        const barW  = Math.min(100, Math.round(s.occ * 100));
+        return `<div>
+          <div class="flex justify-between text-xs text-gray-500 mb-1">
+            <span>${s.label}</span>
+            <span>${fmtM(rev)}/tháng · ${be ? be + ' tháng HV' : '⚠️ Không HV'}</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill ${net>0?'bg-brand':'bg-red-400'}" style="width:${barW}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Monthly breakdown
+      document.getElementById('breakdown-table').innerHTML = [
+        { label:'Doanh thu thuê sân (thực tế)',         value:actualRevenue, positive:true },
+        { label:`Chi phí vận hành/tháng`,               value:-monthlyCost, positive:false },
+        { label:`Khấu hao đầu tư (8 năm)`,             value:-monthlyDepreciation, positive:false },
+        { label:'Lợi nhuận ròng / tháng',               value:monthlyProfit, positive:monthlyProfit>=0, bold:true },
+      ].map(r => `
+        <div class="flex justify-between items-center py-2 border-b border-gray-50 ${r.bold ? 'font-bold text-base':''}">
+          <span class="${r.bold ? 'text-gray-900':'text-gray-600'}">${r.label}</span>
+          <span class="${r.value >= 0 ? 'text-brand' : 'text-red-500'}">${fmt(Math.abs(r.value))}</span>
+        </div>
+      `).join('');
+
+      // Timeline
+      const milestones = [3, 6, 12, 18, 24, 36, 48, 60];
+      document.getElementById('timeline').innerHTML = milestones.map(m => {
+        const cumRevenue = netMonthly * m;
+        const pct = Math.min(100, Math.round(cumRevenue / investment * 100));
+        const recovered = Math.min(cumRevenue, investment);
+        const done = cumRevenue >= investment;
+        return `<div class="flex items-start gap-3">
+          <div class="timeline-dot ${done ? 'bg-brand' : 'bg-gray-200'} mt-0.5"></div>
+          <div class="flex-1">
+            <div class="flex justify-between mb-0.5">
+              <span class="${done ? 'font-semibold text-brand' : 'text-gray-600'}">${m} tháng ${done ? '✅ Đã hoà vốn' : ''}</span>
+              <span class="text-gray-500">${pct}% vốn thu về</span>
+            </div>
+            <div class="progress-bar" style="height:8px;">
+              <div class="progress-fill ${done?'bg-brand':'bg-gray-300'}" style="width:${pct}%;transition:width 1s ease;"></div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      // Tips
+      const tips = [];
+      if (occupancy < 0.5) tips.push('Tỷ lệ lấp đầy hiện tại thấp — nên chạy chương trình thẻ thành viên tháng để đảm bảo booking ổn định.');
+      if (slotsPerDay < 6)  tips.push('Mở thêm khung giờ sáng sớm (5:30–7:00) và tối muộn (21:00–23:00) để tăng doanh thu.');
+      if (pricePerSlot < 200000 && document.getElementById('field-type').value === '5v5') tips.push('Giá thuê sân 5v5 dưới 200k/giờ có thể đang thấp hơn thị trường — thử tăng 10–20% và theo dõi phản ứng khách.');
+      if (monthlyCost > actualRevenue * 0.4) tips.push('Chi phí vận hành chiếm >40% doanh thu — xem xét tối ưu tiền điện (lắp đèn LED, timer tự động) và nhân sự.');
+      if (numFields === 1) tips.push('1 sân dễ bị trống giờ thấp điểm — cân nhắc tăng lên 2 sân để phân bổ rủi ro và tăng doanh thu tổng.');
+      if (breakEvenMonths > 24) tips.push('Hoàn vốn >24 tháng — tập trung vào gói thuê theo mùa/quý giảm giá 10% để đảm bảo lấp đầy dài hạn.');
+      tips.push('Tổ chức giải đấu mini mỗi tháng — doanh thu phụ từ quảng cáo biển hiệu + nước giải khát + lệ phí giải có thể thêm 10–20 triệu/tháng.');
+
+      document.getElementById('tips').innerHTML = tips.slice(0,4).map(t =>
+        `<div class="flex items-start gap-2"><span class="text-brand mt-0.5 flex-shrink-0">→</span><span>${t}</span></div>`
+      ).join('');
+
+      // Show result
+      const card = document.getElementById('result-card');
+      card.classList.remove('hidden');
+      card.classList.remove('fade-in');
+      void card.offsetWidth;
+      card.classList.add('fade-in');
+    }
+
+    window.addEventListener('load', calculate);
+  </script>
+</body>
+</html>
