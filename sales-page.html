@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ Tài Liệu Đầu Tư Sân Bóng Cỏ Nhân Tạo | dautusanbong.com</title>
+  <meta name="description" content="Tài liệu thực chiến cho người muốn đầu tư sân bóng cỏ nhân tạo nhưng không biết bắt đầu từ đâu. Chỉ 169.000đ.">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1a7a3c;
+      --green-bright: #22a050;
+      --green-bg: #f0faf4;
+      --gold: #d97706;
+      --red: #dc2626;
+      --text: #111827;
+      --text-mid: #374151;
+      --text-light: #6b7280;
+      --border: #e5e7eb;
+      --paper: #faf9f7;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--paper); color: var(--text); font-size: 17px; line-height: 1.85; }
+
+    .wrap { max-width: 700px; margin: 0 auto; padding: 0 24px; }
+
+    /* TOP BAR */
+    .topbar { background: var(--green); color: #fff; text-align: center; font-size: .78rem; font-weight: 600; padding: 10px 20px; }
+
+    /* HERO */
+    .hero { background: linear-gradient(160deg, #052e16, #14532d 60%, #166534); padding: 64px 24px 56px; }
+    .hero-inner { max-width: 700px; margin: 0 auto; }
+    .hero-label { display: inline-block; border: 1px solid rgba(255,255,255,.2); color: #86efac; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 28px; }
+    .hero h1 { font-size: clamp(1.5rem, 3.8vw, 2.3rem); font-weight: 800; color: #fff; line-height: 1.28; letter-spacing: -.02em; margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: #fde68a; }
+    .hero-lead { font-size: 1rem; color: #bbf7d0; line-height: 1.75; margin-bottom: 36px; }
+    .hero-lead strong { color: #fff; }
+
+    /* BUTTON */
+    .btn { display: inline-block; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-weight: 800; font-size: 1rem; padding: 17px 36px; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 28px rgba(245,158,11,.45); transition: all .2s; border: none; cursor: pointer; text-align: center; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(245,158,11,.55); }
+    .btn-sub { display: block; font-size: .7rem; font-weight: 500; color: rgba(255,255,255,.7); margin-top: 5px; }
+    .btn-center { text-align: center; margin-top: 36px; }
+
+    /* SECTIONS */
+    .section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .section:last-child { border-bottom: none; }
+    h2 { font-size: clamp(1.25rem, 2.8vw, 1.75rem); font-weight: 800; color: var(--text); line-height: 1.3; margin-bottom: 20px; letter-spacing: -.02em; }
+    h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    p { color: var(--text-mid); margin-bottom: 16px; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+
+    /* AUTHOR VOICE STYLES */
+    .caps { font-weight: 800; letter-spacing: .02em; }
+    .caps-green { font-weight: 800; color: var(--green); }
+    .caps-red { font-weight: 800; color: var(--red); }
+    .arr { color: var(--green); font-weight: 700; }
+
+    /* PAIN SECTION */
+    .pain-intro { background: #fff8f8; border: 1.5px solid #fca5a5; border-radius: 14px; padding: 24px 28px; margin-bottom: 32px; }
+    .pain-intro p { color: #7f1d1d; }
+
+    .pain-item { margin-bottom: 32px; }
+    .pain-header { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .pain-num { width: 36px; height: 36px; background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; color: var(--red); flex-shrink: 0; margin-top: 2px; }
+    .pain-q { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .pain-q em { font-style: italic; color: var(--text-mid); font-weight: 400; font-size: .92rem; display: block; margin-top: 4px; }
+    .pain-solution { background: var(--green-bg); border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; padding: 16px 20px; margin-left: 50px; }
+    .pain-solution .sol-label { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+    .pain-solution p { font-size: .9rem; color: var(--text-mid); margin: 0; line-height: 1.65; }
+    .pain-solution strong { color: var(--green); }
+
+    /* STORY */
+    .story { background: #fff; border-left: 4px solid var(--green); border-radius: 0 14px 14px 0; padding: 28px 28px 28px 30px; margin: 28px 0; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+    .story-tag { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+    .story p { margin-bottom: 14px; }
+    .story p:last-child { margin-bottom: 0; }
+
+    /* HIGHLIGHT */
+    .hl-box { background: var(--green-bg); border: 1.5px solid var(--green-bright); border-radius: 14px; padding: 28px 30px; margin: 28px 0; }
+    .hl-box p { color: var(--text-mid); }
+
+    /* WARN */
+    .warn-box { background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 14px; padding: 22px 28px; margin: 24px 0; }
+    .warn-box p { color: #991b1b; }
+
+    /* OFFER STACK */
+    .divider-text { display: flex; align-items: center; gap: 14px; margin: 40px 0 28px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-light); }
+    .divider-text::before, .divider-text::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .offer-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px dashed var(--border); }
+    .offer-item:last-child { border-bottom: none; }
+    .offer-icon { width: 46px; height: 46px; background: var(--green-bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .offer-content { flex: 1; }
+    .offer-content .tag { font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+    .offer-content h3 { margin-bottom: 4px; font-size: .96rem; }
+    .offer-content p { font-size: .86rem; margin: 0; color: var(--text-light); line-height: 1.6; }
+    .offer-price { flex-shrink: 0; text-align: right; padding-top: 2px; }
+    .offer-price .orig { font-size: .75rem; color: var(--text-light); text-decoration: line-through; display: block; }
+    .offer-price .val { font-size: .85rem; font-weight: 700; color: var(--green); }
+
+    .offer-bonus { background: var(--green-bg); border-radius: 12px; padding: 18px 20px; margin: 6px 0 0; }
+    .offer-bonus .tag { font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+
+    /* PRICE CARD */
+    .price-card { background: linear-gradient(160deg, #052e16, #14532d); border-radius: 20px; padding: 40px 32px; text-align: center; margin: 36px 0; position: relative; overflow: hidden; }
+    .price-card::after { content: '⚽'; position: absolute; font-size: 180px; opacity: .04; right: -20px; bottom: -20px; line-height: 1; }
+    .price-card .total-label { font-size: .78rem; color: #86efac; font-weight: 600; margin-bottom: 6px; }
+    .price-card .total-orig { font-size: 1.6rem; font-weight: 800; color: rgba(255,255,255,.25); text-decoration: line-through; margin-bottom: 4px; }
+    .price-card .down { font-size: 1.2rem; color: #fde68a; margin: 8px 0; }
+    .price-card .price-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fde68a; margin-bottom: 6px; }
+    .price-card .price-big { font-size: 3.8rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.03em; }
+    .price-card .price-note { font-size: .8rem; color: #bbf7d0; margin-top: 10px; }
+
+    /* MATH */
+    .math-block { background: #fff; border: 2px solid var(--green-bright); border-radius: 14px; padding: 28px; text-align: center; margin: 28px 0; }
+    .math-block .eq { font-size: 1rem; font-weight: 600; color: var(--text-mid); margin-bottom: 8px; }
+    .math-block .result { font-size: 2.2rem; font-weight: 800; color: var(--green); line-height: 1; }
+    .math-block p { font-size: .88rem; margin-top: 10px; }
+
+    /* TESTIMONIAL */
+    .testi { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+    .testi .stars { color: #f59e0b; margin-bottom: 10px; }
+    .testi blockquote { font-size: .92rem; color: var(--text-mid); font-style: italic; line-height: 1.75; margin-bottom: 14px; }
+    .testi .who { display: flex; align-items: center; gap: 10px; }
+    .testi .avatar { width: 36px; height: 36px; background: var(--green-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; color: var(--green); flex-shrink: 0; }
+    .testi .name { font-size: .875rem; font-weight: 700; }
+    .testi .role { font-size: .75rem; color: var(--text-light); }
+
+    /* GUARANTEE */
+    .guarantee { background: #fff; border: 2px solid var(--green-bright); border-radius: 16px; padding: 30px; display: flex; gap: 18px; align-items: flex-start; margin: 28px 0; }
+    .guarantee .icon { font-size: 2.5rem; flex-shrink: 0; line-height: 1; }
+
+    /* FAQ */
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+    .faq-btn { width: 100%; background: #fff; border: none; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif; font-size: .95rem; font-weight: 700; color: var(--text); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+    .faq-btn .ch { transition: transform .25s; flex-shrink: 0; }
+    .faq-btn.open .ch { transform: rotate(180deg); }
+    .faq-body { display: none; padding: 0 22px 20px; background: #fff; font-size: .9rem; color: var(--text-mid); line-height: 1.75; }
+    .faq-body.open { display: block; }
+
+    /* FINAL CTA */
+    .final-cta { background: linear-gradient(160deg, #052e16, #14532d); padding: 64px 24px; text-align: center; }
+    .final-cta h2 { color: #fff; margin-bottom: 16px; }
+    .final-cta p { color: #bbf7d0; margin-bottom: 36px; }
+
+    /* PS */
+    .ps-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 14px; padding: 26px 30px; margin: 36px 0 0; text-align: left; }
+    .ps-box p { font-size: .92rem; color: var(--text-mid); }
+
+    /* STICKY */
+    .sticky { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); padding: 12px 20px; box-shadow: 0 -4px 20px rgba(0,0,0,.1); z-index: 100; align-items: center; justify-content: space-between; gap: 12px; }
+    @media (max-width: 640px) { .sticky { display: flex; } }
+    .sticky .s-price { font-size: .78rem; color: var(--text-light); }
+    .sticky .s-price strong { display: block; font-size: 1.1rem; color: var(--green); font-weight: 800; line-height: 1.2; }
+    .sticky .btn { padding: 12px 22px; font-size: .88rem; border-radius: 10px; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 44px; }
+      .section { padding: 40px 0; }
+      .price-card .price-big { font-size: 3rem; }
+      .pain-solution { margin-left: 0; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">⚽ dautusanbong.com — Chuyên vật tư &amp; thi công sân bóng cỏ nhân tạo từ 2015</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Dành cho người muốn đầu tư sân bóng — nhưng chưa biết bắt đầu từ đâu</div>
+    <h1>
+      Bạn muốn đầu tư sân bóng cỏ nhân tạo.<br>
+      Nhưng bạn đang <em>không chắc về rất nhiều thứ.</em>
+    </h1>
+    <p class="hero-lead">
+      Chi phí thực tế là bao nhiêu? Chọn nhà thầu nào? ROI có thực sự tốt không? Làm sao để sân có khách ngay từ đầu?<br><br>
+      <strong>Đây là bộ tài liệu giúp bạn trả lời tất cả những câu hỏi đó — trước khi bạn bỏ ra một đồng nào.</strong>
+    </p>
+    <a href="thanh-toan.html?ref=hero" class="btn">
+      📘 Xem bộ tài liệu — Chỉ 169.000đ
+      <span class="btn-sub">Xác nhận thanh toán tự động · Nhận ngay · Hoàn tiền nếu không áp dụng được</span>
+    </a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- SECTION: NỖI ĐAU -->
+<div class="section">
+
+  <h2>Bạn có đang gặp phải những điều này không?</h2>
+
+  <div class="pain-intro">
+    <p>Tôi nói chuyện với rất nhiều người đang ở đúng vị trí của bạn — muốn đầu tư sân bóng, có đất, có vốn, có động lực. Nhưng họ bị mắc kẹt bởi <span class="caps">cùng một nhóm câu hỏi</span>, và không biết tìm câu trả lời đáng tin ở đâu.</p>
+  </div>
+
+  <!-- PAIN 1 -->
+  <div class="pain-item">
+    <div class="pain-header">
+      <div class="pain-num">1</div>
+      <div class="pain-q">
+        "Tôi không biết bắt đầu từ đâu."
+        <em>Đọc Google thì mỗi bài một kiểu, hỏi nhà thầu thì họ chỉ nói những thứ có lợi cho họ. Càng tìm hiểu càng rối.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>Lộ trình 5 giai đoạn từ A–Z</strong> — biết chính xác phải làm gì, theo thứ tự nào, và tránh những sai lầm phổ biến nhất ở từng bước. Không còn mò mẫm.</p>
+    </div>
+  </div>
+
+  <!-- PAIN 2 -->
+  <div class="pain-item">
+    <div class="pain-header">
+      <div class="pain-num">2</div>
+      <div class="pain-q">
+        "Tôi không biết báo giá nhà thầu có trung thực không."
+        <em>Nhận 3 báo giá khác nhau vài chục triệu, không biết cái nào hợp lý. Lo bị chặt chém mà không phát hiện ra.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>Calculator dự toán chi tiết theo từng hạng mục</strong> — bạn tự tính được giá thị trường thực tế của cỏ, nền hạ, đèn, lưới trước khi gặp nhà thầu. Biết ngay báo giá nào đang "có vấn đề".</p>
+    </div>
+  </div>
+
+  <!-- PAIN 3 -->
+  <div class="pain-item">
+    <div class="pain-header">
+      <div class="pain-num">3</div>
+      <div class="pain-q">
+        "Tôi không có kiến thức kỹ thuật để giám sát thi công."
+        <em>Sợ nhà thầu làm ẩu ở những bước mình không thấy — nền hạ, thoát nước, chất lượng vật tư. Đến khi phát hiện thì đã ký hợp đồng rồi.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>Checklist 47 điểm kiểm tra + 11 câu hỏi "bẫy" nhà thầu</strong> — bạn không cần là kỹ sư. Chỉ cần hỏi đúng câu là biết ngay mình đang làm việc với nhà thầu uy tín hay không.</p>
+    </div>
+  </div>
+
+  <!-- PAIN 4 -->
+  <div class="pain-item">
+    <div class="pain-header">
+      <div class="pain-num">4</div>
+      <div class="pain-q">
+        "Tôi lo xây xong rồi sân không có khách."
+        <em>Thấy một số sân bóng gần nhà ế ẩm. Lo rằng mình bỏ tiền ra rồi sân trống, tiền không về.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>7 chiến lược thu hút khách + cách định vị sân trong tâm trí khách hàng</strong> — từ các sân đang hoạt động thực tế tại TP.HCM, Hà Nội, Bình Dương. Không phải lý thuyết suông.</p>
+    </div>
+  </div>
+
+  <!-- PAIN 5 -->
+  <div class="pain-item">
+    <div class="pain-header">
+      <div class="pain-num">5</div>
+      <div class="pain-q">
+        "Tôi không tính được ROI thực sự là bao nhiêu."
+        <em>Nghe nói hoàn vốn 2–3 năm nhưng không biết tính như thế nào. Sợ đầu tư sai, mắc kẹt với một tài sản không sinh lợi.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>Calculator hoàn vốn 3 kịch bản</strong> — nhập vốn đầu tư, số trận/ngày, giá thuê là ra ngay doanh thu tháng và số tháng hoàn vốn. Biết chính xác trước khi bỏ tiền.</p>
+    </div>
+  </div>
+
+  <!-- PAIN 6 -->
+  <div class="pain-item">
+    <div class="pain-header">
+      <div class="pain-num">6</div>
+      <div class="pain-q">
+        "Thị trường có bão hòa chưa? Vào bây giờ có muộn không?"
+        <em>Thấy nhiều sân bóng xung quanh, không biết có còn cơ hội hay đã quá cạnh tranh.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>Phân tích thị trường thực tế + cách xác định USP của sân</strong> — hiểu tại sao nhu cầu vẫn đang tăng, và quan trọng hơn: làm thế nào để sân của bạn được chọn thay vì sân đối thủ.</p>
+    </div>
+  </div>
+
+  <!-- PAIN 7 -->
+  <div class="pain-item" style="margin-bottom:0;">
+    <div class="pain-header">
+      <div class="pain-num">7</div>
+      <div class="pain-q">
+        "Tôi không biết sau khi xây xong thì vận hành như thế nào."
+        <em>Xây được sân là một chuyện. Quản lý nhân viên, thu hút khách, giữ chân khách, duy trì chất lượng — là chuyện hoàn toàn khác.</em>
+      </div>
+    </div>
+    <div class="pain-solution">
+      <div class="sol-label">✅ Giải pháp trong tài liệu</div>
+      <p><strong>Chiến lược vận hành tinh gọn từ ngày đầu</strong> — nhân sự, chăm sóc khách hàng, duy trì chất lượng sân, xử lý sự cố. Có hệ thống ngay từ đầu thay vì học bằng sai lầm.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION: CÂU CHUYỆN -->
+<div class="section">
+
+  <h2>Tôi viết tài liệu này vì điều này xảy ra quá nhiều lần</h2>
+
+  <div class="story">
+    <div class="story-tag">📍 Thực tế — Bình Dương, 2022</div>
+    <p>Một anh gọi điện cho tôi sau khi đã ký hợp đồng thi công sân bóng 5v5 tổng trị giá <strong>680 triệu đồng.</strong></p>
+    <p>Anh hỏi: <em>"Anh ơi, sao sân em mới làm xong 3 tháng mà cỏ đã bắt đầu bong tróc?"</em></p>
+    <p>Tôi hỏi lại: <em>"Nhà thầu báo cỏ Dtex bao nhiêu?"</em></p>
+    <p>Anh im lặng một lúc. Rồi: <em>"Dạ... Dtex là gì ạ?"</em></p>
+    <p>Nhà thầu dùng cỏ Dtex 6.600 — loại rẻ nhất thị trường, tuổi thọ 2–3 năm — nhưng báo giá theo mức cỏ Dtex 11.000 chuẩn. Chênh lệch thực tế: <strong class="caps-red">khoảng 85 triệu đồng.</strong> Hợp đồng đã ký. Không đòi được gì.</p>
+    <p>Anh ấy không phải người kém thông minh. Anh ấy chỉ thiếu đúng một thứ: <span class="caps-green">THÔNG TIN ĐÚNG, TỪ NGƯỜI ĐÚNG, VÀO ĐÚNG THỜI ĐIỂM.</span></p>
+  </div>
+
+  <p>Sau 9 năm và hơn <strong>500 dự án</strong> trên khắp cả nước, tôi đã nghe biến thể của câu chuyện này hàng chục lần. Không phải vì chủ đầu tư ngu ngốc. Mà vì có một sự bất cân xứng thông tin khổng lồ — và không ai có động lực để thu hẹp nó, ngoại trừ người như tôi.</p>
+
+  <p>Tài liệu này là những gì tôi thực sự nói với khách hàng <em>trước</em> khi họ gặp nhà thầu — được đúc kết thành văn bản. Để bạn có thể đọc và áp dụng ngay, dù bạn có làm việc với Dovina 137 hay không.</p>
+
+</div>
+
+<!-- SECTION: OFFER -->
+<div class="section">
+
+  <h2>Bộ tài liệu này có những gì?</h2>
+
+  <div class="divider-text">7 nỗi đau — 7 giải pháp cụ thể — 1 bộ tài liệu</div>
+
+  <div class="offer-item">
+    <div class="offer-icon">📘</div>
+    <div class="offer-content">
+      <div class="tag">Ebook chính</div>
+      <h3>Lộ Trình Đầu Tư Sân Bóng Thành Công Từ A–Z</h3>
+      <p>20+ chương. 3 câu hỏi nền tảng phải trả lời trước khi bỏ tiền → 5 giai đoạn thi công → chiến lược vận hành và lấp đầy sân. Viết thực chiến, không phải marketing.</p>
+    </div>
+    <div class="offer-price"><span class="orig">299.000đ</span><span class="val">✓ Có trong gói</span></div>
+  </div>
+
+  <div class="offer-item">
+    <div class="offer-icon">📊</div>
+    <div class="offer-content">
+      <div class="tag">Công cụ #1</div>
+      <h3>Calculator Dự Toán Chi Phí Tương Tác</h3>
+      <p>Chọn loại sân, số lượng, chất lượng cỏ, khu vực <span class="arr">→</span> ra ngay chi phí từng hạng mục. Biết ngay báo giá nhà thầu có hợp lý không.</p>
+    </div>
+    <div class="offer-price"><span class="orig">199.000đ</span><span class="val">✓ Có trong gói</span></div>
+  </div>
+
+  <div class="offer-item">
+    <div class="offer-icon">📈</div>
+    <div class="offer-content">
+      <div class="tag">Công cụ #2</div>
+      <h3>Calculator Hoàn Vốn &amp; ROI — 3 Kịch Bản</h3>
+      <p>Nhập vốn + số trận/ngày + giá thuê <span class="arr">→</span> ra ngay doanh thu, lợi nhuận và số tháng hoàn vốn. So sánh kịch bản thấp / trung bình / tốt.</p>
+    </div>
+    <div class="offer-price"><span class="orig">199.000đ</span><span class="val">✓ Có trong gói</span></div>
+  </div>
+
+  <div class="offer-item">
+    <div class="offer-icon">🔍</div>
+    <div class="offer-content">
+      <div class="tag">Công cụ #3</div>
+      <h3>Checklist 47 Điểm Kiểm Tra Trước Khi Ký Hợp Đồng</h3>
+      <p>In ra, mang theo khi gặp nhà thầu. Bao quát từ vật tư, thi công đến điều khoản bảo hành. Nhà thầu không trả lời được <span class="arr">→</span> bạn biết mình cần làm gì.</p>
+    </div>
+    <div class="offer-price"><span class="orig">149.000đ</span><span class="val">✓ Có trong gói</span></div>
+  </div>
+
+  <div class="offer-item">
+    <div class="offer-icon">❓</div>
+    <div class="offer-content">
+      <div class="tag">Bonus #1</div>
+      <h3>11 Câu Hỏi "Bẫy" Kiểm Tra Nhà Thầu</h3>
+      <p>Chỉ nhà thầu uy tín mới trả lời được ngay. Hỏi trong buổi khảo sát đầu tiên — biết ngay mình đang nói chuyện với ai.</p>
+    </div>
+    <div class="offer-price"><span class="orig">99.000đ</span><span class="val">🎁 Bonus</span></div>
+  </div>
+
+  <div class="offer-bonus">
+    <div class="offer-item" style="padding:0; border:none;">
+      <div class="offer-icon" style="background:#fff;">📄</div>
+      <div class="offer-content">
+        <div class="tag" style="color:var(--green);">Bonus #2 — Mới tại 169k</div>
+        <h3>Mẫu Hợp Đồng Thi Công Chuẩn + Hướng Dẫn Điều Khoản</h3>
+        <p>Mẫu hợp đồng thực tế từ 500+ dự án — bao gồm hướng dẫn từng điều khoản, những chỗ cần điền cẩn thận, và những cụm từ mơ hồ mà nhà thầu hay dùng để "thoát trách nhiệm" sau bàn giao.</p>
+      </div>
+      <div class="offer-price"><span class="orig">499.000đ</span><span class="val" style="color:var(--green);">🎁 Bonus</span></div>
+    </div>
+  </div>
+
+  <div class="offer-bonus" style="margin-top:8px;">
+    <div class="offer-item" style="padding:0; border:none;">
+      <div class="offer-icon" style="background:#fff;">✅</div>
+      <div class="offer-content">
+        <div class="tag" style="color:var(--green);">Bonus #3 — Mới tại 169k</div>
+        <h3>Checklist 23 Điểm Bàn Giao Sân Bóng</h3>
+        <p>Danh sách kiểm tra khi nhận bàn giao từ nhà thầu — từng hạng mục cần nghiệm thu trước khi ký biên bản. Phát hiện vấn đề lúc này thì nhà thầu còn trách nhiệm. Sau khi ký thì bạn tự chịu.</p>
+      </div>
+      <div class="offer-price"><span class="orig">149.000đ</span><span class="val" style="color:var(--green);">🎁 Bonus</span></div>
+    </div>
+  </div>
+
+  <!-- PRICE CARD -->
+  <div class="price-card">
+    <p class="total-label">Tổng giá trị bộ tài liệu</p>
+    <p class="total-orig">1.593.000đ</p>
+    <p class="down">↓</p>
+    <p class="price-label">Hôm nay bạn chỉ trả</p>
+    <p class="price-big">169.000đ</p>
+    <p class="price-note">Tiết kiệm 1.424.000đ — giảm 89%</p>
+  </div>
+
+  <div class="btn-center">
+    <a href="thanh-toan.html?ref=offer" class="btn">
+      🛒 Tôi muốn bộ tài liệu này — 169.000đ
+      <span class="btn-sub">Chuyển khoản Techcombank · Xác nhận tự động · Hoàn tiền nếu không áp dụng được</span>
+    </a>
+  </div>
+
+</div>
+
+<!-- SECTION: THE MATH -->
+<div class="section">
+
+  <h2>Bài toán đơn giản. Rất đơn giản.</h2>
+
+  <p>Bạn đang cân nhắc đầu tư sân bóng — con số thường nằm từ <strong>400 triệu đến 1,5 tỷ đồng</strong> tùy quy mô và khu vực.</p>
+  <p>Bộ tài liệu này giá <strong>169.000đ.</strong></p>
+
+  <div class="math-block">
+    <div class="eq">169.000đ ÷ 600.000.000đ (vốn đầu tư trung bình)</div>
+    <div class="result">= 0,028%</div>
+    <p>Chưa đến 3/10.000 số vốn bạn sắp bỏ ra — để trang bị đầy đủ kiến thức trước khi ký hợp đồng.</p>
+  </div>
+
+  <p>Một sai lầm nhỏ nhất trong quá trình thi công — loại mà tài liệu này giúp bạn tránh — tốn <strong>tối thiểu 20–30 triệu đồng</strong> để sửa.</p>
+
+  <div class="math-block">
+    <div class="eq">20.000.000đ (sửa 1 sai lầm nhỏ nhất) ÷ 169.000đ</div>
+    <div class="result">= 11.834% ROI</div>
+    <p>Tính theo kịch bản <em>tệ nhất</em> — chỉ tránh được 1 sai lầm nhỏ nhất.</p>
+  </div>
+
+  <div class="warn-box">
+    <p>↓ ↓ ↓</p>
+    <p>Nếu bạn đang chuẩn bị chi <strong>nửa tỷ đến 1 tỷ đồng</strong> vào sân bóng mà còn phân vân về <strong>169.000đ</strong> tài liệu này — thật lòng mà nói — đó là quyết định tài chính kỳ lạ nhất mà tôi từng nghe.</p>
+  </div>
+
+</div>
+
+<!-- SECTION: SOCIAL PROOF -->
+<div class="section">
+
+  <h2>Một số người đã đọc — họ nói gì?</h2>
+
+  <div class="testi">
+    <div class="stars">★★★★★</div>
+    <blockquote>"Tài liệu này giúp tôi tránh được một hợp đồng thi công xấu — nhà thầu báo giá thấp hơn thị trường 40% vì dùng cỏ Dtex thấp. Nhờ checklist mà tôi phát hiện ra trước khi ký. Tiết kiệm khoảng 70–80 triệu."</blockquote>
+    <div class="who">
+      <div class="avatar">H</div>
+      <div><div class="name">Anh Hoàng Minh</div><div class="role">Chủ đầu tư sân 5v5, Bình Dương</div></div>
+    </div>
+  </div>
+
+  <div class="testi">
+    <div class="stars">★★★★★</div>
+    <blockquote>"Calculator dự toán giúp tôi so được 3 nhà thầu một cách khoa học. Trước đó tôi cứ ngồi so báo giá mà không biết cái nào hợp lý — vì toàn báo trọn gói không chi tiết. Giờ tôi biết hỏi từng hạng mục."</blockquote>
+    <div class="who">
+      <div class="avatar">T</div>
+      <div><div class="name">Anh Thanh Tùng</div><div class="role">Chủ đầu tư sân 7v7, Long An</div></div>
+    </div>
+  </div>
+
+  <div class="testi">
+    <div class="stars">★★★★★</div>
+    <blockquote>"Phần mẫu hợp đồng cực kỳ có ích. Tôi mang ra so với hợp đồng nhà thầu gửi — phát hiện ra 3 điều khoản bảo hành mơ hồ mà tôi không nhận ra nếu không có template này. Đã yêu cầu họ sửa trước khi ký."</blockquote>
+    <div class="who">
+      <div class="avatar">L</div>
+      <div><div class="name">Chị Lan Phương</div><div class="role">Chủ sân 5v5 x 3 sân, TP.HCM</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION: GUARANTEE -->
+<div class="section">
+
+  <h2>Cam kết hoàn tiền — không hỏi lý do</h2>
+
+  <div class="guarantee">
+    <div class="icon">🛡️</div>
+    <div>
+      <h3 style="color:var(--green); margin-bottom:10px;">Đọc xong mà thấy không có giá trị — nhắn tôi, hoàn tiền ngay</h3>
+      <p>Zalo: <strong>0974.262.599</strong>. Hoàn tiền không hỏi lý do, không thắc mắc.</p>
+      <p style="margin-bottom:0;">169.000đ không phải số tiền khiến tôi phải giữ lại bằng cách tranh luận với bạn. Tôi chỉ bán tài liệu xịn. Nếu nó không có giá trị với bạn — tôi muốn biết để cải thiện, không phải để giữ tiền.</p>
+    </div>
+  </div>
+
+  <p style="text-align:center;">Rủi ro khi mua: <strong>169.000đ</strong> — với bảo đảm hoàn tiền 100%.<br>
+  Rủi ro khi <em>không mua</em>: <strong class="caps-red">mò mẫm một mình, trả giá bằng sai lầm thực tế.</strong></p>
+
+</div>
+
+<!-- SECTION: FAQ -->
+<div class="section">
+  <h2>Câu hỏi bạn có thể đang thắc mắc</h2>
+
+  <div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(this)">Tôi không rành kỹ thuật xây dựng, có đọc hiểu được không?<span class="ch">▾</span></button>
+    <div class="faq-body">Được. Tài liệu viết cho chủ đầu tư — không phải kỹ sư. Không có công thức phức tạp. Theo kiểu "bạn cần biết điều này vì lý do thực tế này" — đơn giản hơn nhiều so với Google.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(this)">Tôi chưa chắc có đầu tư hay không — có nên mua không?<span class="ch">▾</span></button>
+    <div class="faq-body">Đây chính xác là lúc nên đọc nhất — <em>trước khi quyết định</em>. Tài liệu có phần đánh giá thị trường, tính ROI, và 3 câu hỏi nền tảng cần trả lời TRƯỚC khi bỏ tiền. Nếu đọc xong bạn quyết định không đầu tư vì thị trường không phù hợp — đó vẫn là 169k xứng đáng nhất bạn chi trong năm nay.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(this)">Tôi đã có nhà thầu quen — vẫn cần tài liệu này không?<span class="ch">▾</span></button>
+    <div class="faq-body">Cần — thậm chí còn cần hơn. Nhà thầu "quen" không đồng nghĩa với "không lợi dụng sự tin tưởng". Kiến thức trong tài liệu này giúp bạn có cuộc trò chuyện ngang bằng hơn — và biết câu hỏi nào phải hỏi để tự bảo vệ mình.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(this)">Tôi thanh toán xong thì nhận tài liệu bằng cách nào?<span class="ch">▾</span></button>
+    <div class="faq-body">Hệ thống tự động xác nhận thanh toán qua SePay — ngay sau khi chuyển khoản thành công, link tải ebook và các công cụ xuất hiện ngay trên trang. Không cần chờ, không cần ai duyệt thủ công.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-btn" onclick="toggleFaq(this)">Nội dung này có khác gì bài viết miễn phí trên mạng?<span class="ch">▾</span></button>
+    <div class="faq-body">Rất khác. Bài trên mạng thường do nhà thầu viết để SEO — không phải để bạn hiểu đúng. Tài liệu này có số liệu từ dự án thật, checklist cụ thể, công cụ tính toán tương tác, và mẫu hợp đồng thực tế. Quan trọng hơn: được viết từ góc nhìn của nhà cung cấp vật tư — người không có lợi ích trong việc che giấu thông tin với bạn.</div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="wrap" style="max-width:700px;">
+    <h2>Bạn chỉ cần làm 1 việc</h2>
+    <p>Bấm vào nút bên dưới. Chuyển khoản <strong style="color:#fde68a;">169.000đ</strong>. Hệ thống tự xác nhận và giao tài liệu ngay.<br>Rồi bắt đầu đọc — trước khi gặp bất kỳ nhà thầu nào.</p>
+    <a href="thanh-toan.html?ref=final" class="btn">
+      📘 Tôi muốn trang bị kiến thức trước — 169.000đ
+      <span class="btn-sub">Xác nhận thanh toán tự động · Nhận ngay · Hoàn tiền nếu không áp dụng được</span>
+    </a>
+
+    <div class="ps-box" style="max-width:560px; margin:40px auto 0;">
+      <p><strong>P.S.</strong> Nếu bạn đọc đến đây mà vẫn chưa mua — tôi đoán lý do là "để xem thêm đã". Tôi hiểu. Nhưng "xem thêm" thường có nghĩa là bạn sẽ tiếp tục tìm kiếm trong vài tuần nữa, rồi gặp nhà thầu mà vẫn không biết hỏi gì, rồi ký hợp đồng theo cảm tính. Đây là 169.000đ. Bạn sẽ không hối hận.</p>
+      <p style="margin-top:12px; font-size:.85rem; color:var(--text-light);">— Nguyễn Lê Đông, Giám đốc TNHH Dovina 137</p>
+    </div>
+  </div>
+</div>
+
+<div style="background:#111827; padding:24px 20px; text-align:center;">
+  <p style="font-size:.75rem; color:#6b7280; margin-bottom:4px;">© 2026 <a href="https://dautusanbong.com" style="color:#22a050;">dautusanbong.com</a> — TNHH Dovina 137 · MST: 0316694996</p>
+  <p style="font-size:.75rem; color:#6b7280;">139 Nguyễn Thị Nhung, KĐT Vạn Phúc, P. Hiệp Bình, TP.HCM &nbsp;·&nbsp; 0974.262.599</p>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky">
+  <div class="s-price">Bộ tài liệu thực chiến<strong>169.000đ</strong></div>
+  <a href="thanh-toan.html?ref=sticky" class="btn">📘 Mua ngay</a>
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.faq-btn').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.faq-body').forEach(b => b.classList.remove('open'));
+    if (!isOpen) { btn.classList.add('open'); body.classList.add('open'); }
+  }
+</script>
+</body>
+</html>
