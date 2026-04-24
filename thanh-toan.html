@@ -238,11 +238,11 @@
       <div class="s-desc">Nếu bạn đã chuyển khoản — nhắn Zalo kèm ảnh chụp màn hình để được xử lý ngay.</div>
     </div>
 
-    <!-- MANUAL FALLBACK -->
-    <div id="manual-section" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
-      <p style="font-size:.78rem;color:var(--light);margin-bottom:8px;text-align:center;">Đã chuyển nhưng chờ lâu? Bấm xác nhận thủ công:</p>
-      <button class="btn-confirm" id="manual-btn" onclick="manualConfirm()">
-        ✅ Tôi đã chuyển khoản — Xác nhận
+    <!-- MANUAL FALLBACK — chỉ hiện sau 15 phút nếu chưa xác nhận được -->
+    <div id="manual-section" class="d-none" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+      <p style="font-size:.78rem;color:var(--light);margin-bottom:8px;text-align:center;">Đã chuyển nhưng hệ thống chưa nhận? Nhắn Zalo kèm ảnh giao dịch — xử lý ngay:</p>
+      <button class="btn-confirm" id="manual-btn" onclick="manualConfirm()" style="background:linear-gradient(135deg,#0068ff,#0050cc);">
+        💬 Nhắn Zalo để xác nhận thủ công
       </button>
     </div>
   </div>
@@ -290,7 +290,7 @@
 ═══════════════════════════════════════ */
 const CFG = {
   MERCHANT_ID:  'SP-LIVE-NL956829',
-  SECRET_KEY:   'YOUR_LIVE_SECRET_KEY',    // ← dán vào đây
+  SECRET_KEY:   'spsk_live_GVquw1Jof8BzfuG9rv2RSw25WKbwKpy5',    // ← dán vào đây
   BANK_CODE:    'ACB',
   BANK_ACCOUNT: '118996909',
   ACCOUNT_NAME: 'NGUYEN LE DONG',
@@ -469,13 +469,14 @@ function onTimeout() {
   clearInterval(pollTimer);
   if (verified) return;
   hide('st-waiting'); show('st-failed');
+  show('manual-section');   // hiện nút Zalo sau 15 phút
   show('zalo-fallback');
 }
 
 function manualConfirm() {
-  const btn = $('manual-btn');
-  btn.disabled = true; btn.textContent = '⏳ Đang xử lý...';
-  setTimeout(() => { onVerified(); }, 800);
+  // Không tự mở khóa — mở Zalo để chủ shop xác nhận thủ công
+  const msg = encodeURIComponent(`Anh ơi, em đã chuyển khoản 169.000đ ACB 118996909, mã đơn hàng: ${orderId}. Nhờ anh xác nhận và gửi tài liệu giúp em.`);
+  window.open(`https://zalo.me/0974262599?message=${msg}`, '_blank');
 }
 
 function step(n) {
